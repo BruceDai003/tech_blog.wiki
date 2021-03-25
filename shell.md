@@ -220,3 +220,11 @@ tar xvfz file.tar.gz
 tar cvfj file.tar.tbz *.c
 tar xcfj file.tar.tbz
 ```
+
+# jlremote
+---
+使用10.201.40.22的jupyterlab
+远程执行
+`jlremote`(已经在服务器上使用了alias，可以自己去查看代码)
+本地执行
+`ssh -CNL localhost:3456:localhost:3456 lwdai@10.201.40.22`
