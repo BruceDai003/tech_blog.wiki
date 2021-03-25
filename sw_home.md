@@ -73,4 +73,9 @@ cc_toolchain_config(
 cmake  -DCUDA_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ .. && make -j88
 ```
 
-
+# 在BI使用ixprof
+---
+```
+export UMD_ENABLEPROFILE=1
+/opt/sw_home/local/cuda/bin/ixprof --print-gpu-trace /usr/bin/python "test_Conv3DBackpropInputV2.py -id 16 -h 16 -w 16 -c 32 -k 128 -fd 2 -r 2 -s 2"
+```
