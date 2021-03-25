@@ -114,6 +114,10 @@ rsync -avz rpmpkgs/ root@192.168.0.101:/home/
 rsync -avzhe ssh --progress /home/rpmpkgs root@192.168.0.100:/root/rpmpkgs
 ```
 
+# rm
+---
+`sudo rm -r !(*.tgz)` # 删除除了tgz后缀的其他文件
+
 # Bash从文件路径中获取文件名
 命令是basename,从路径中取出目录以及后缀名。
 ```
