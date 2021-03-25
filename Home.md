@@ -22,7 +22,7 @@
   * 编译 | nvcc | clang++/g++ | nvprof
   * docker | 基本命令
   * git | 常用命令 | rebase | merge | [windows和linux自动换行问题设置](https://github.com/BruceDai003/tech_blog/wiki/git#%E6%88%91%E5%9C%A8windows%E7%9A%84%E6%8D%A2%E8%A1%8C%E7%AC%A6%E5%92%8Clinux%E4%B8%8D%E4%B8%80%E6%A0%B7%E4%BA%86%E5%95%8A)
-  * [sw_home](https://github.com/BruceDai003/tech_blog/wiki/sw_home) | [ixdnn替换cudnn](https://github.com/BruceDai003/tech_blog/wiki/sw_home#ixdnn%E6%9B%BF%E6%8D%A2cudnn) | [在NV编译ixdnn](https://github.com/BruceDai003/tech_blog/wiki/sw_home#%E5%A6%82%E4%BD%95%E5%9C%A8nv%E7%8E%AF%E5%A2%83%E4%B8%8B%E7%BC%96%E8%AF%91ixdnn) | [在NV编译TF](https://github.com/BruceDai003/tech_blog/wiki/sw_home#%E5%A6%82%E4%BD%95%E5%9C%A8%E7%BC%96%E8%AF%91nv%E5%BA%95%E4%B8%8B%E7%9A%84tf) | [在NV编译ixblas](https://github.com/BruceDai003/tech_blog/wiki/sw_home#nv%E7%8E%AF%E5%A2%83%E7%BC%96%E8%AF%91ixblas)
+  * [sw_home](https://github.com/BruceDai003/tech_blog/wiki/sw_home) | [ixdnn替换cudnn](https://github.com/BruceDai003/tech_blog/wiki/sw_home#ixdnn%E6%9B%BF%E6%8D%A2cudnn) | [在NV编译ixdnn](https://github.com/BruceDai003/tech_blog/wiki/sw_home#%E5%A6%82%E4%BD%95%E5%9C%A8nv%E7%8E%AF%E5%A2%83%E4%B8%8B%E7%BC%96%E8%AF%91ixdnn) | [在NV编译TF](https://github.com/BruceDai003/tech_blog/wiki/sw_home#%E5%A6%82%E4%BD%95%E5%9C%A8%E7%BC%96%E8%AF%91nv%E5%BA%95%E4%B8%8B%E7%9A%84tf) | [在NV编译ixblas](https://github.com/BruceDai003/tech_blog/wiki/sw_home#nv%E7%8E%AF%E5%A2%83%E7%BC%96%E8%AF%91ixblas) | [在BI使用ixprof](https://github.com/BruceDai003/tech_blog/wiki/sw_home#%E5%9C%A8bi%E4%BD%BF%E7%94%A8ixprof)
 
 # 4. DL / ML
 
