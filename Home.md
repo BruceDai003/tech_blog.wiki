@@ -22,7 +22,7 @@
   * 编译 | nvcc | clang++/g++ | nvprof
   * docker | 基本命令
   * git | 常用命令 | rebase | merge
-  * sw_home | ixdnn替换cudnn | 在NV编译ixdnn | 在NV编译TF | 
+  * [sw_home](https://github.com/BruceDai003/tech_blog/wiki/sw_home) | [ixdnn替换cudnn](https://github.com/BruceDai003/tech_blog/wiki/sw_home#ixdnn%E6%9B%BF%E6%8D%A2cudnn) | [在NV编译ixdnn](https://github.com/BruceDai003/tech_blog/wiki/sw_home#%E5%A6%82%E4%BD%95%E5%9C%A8nv%E7%8E%AF%E5%A2%83%E4%B8%8B%E7%BC%96%E8%AF%91ixdnn) | [在NV编译TF](https://github.com/BruceDai003/tech_blog/wiki/sw_home#%E5%A6%82%E4%BD%95%E5%9C%A8%E7%BC%96%E8%AF%91nv%E5%BA%95%E4%B8%8B%E7%9A%84tf) | [在NV编译ixblas](https://github.com/BruceDai003/tech_blog/wiki/sw_home#nv%E7%8E%AF%E5%A2%83%E7%BC%96%E8%AF%91ixblas)
 
 # 4. DL / ML
 
