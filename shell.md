@@ -1,0 +1,218 @@
+# find
+
+***
+```
+find . -type f -name "*.conf"
+find path/to/dir -name "*.cc" -o -name "*.cpp" （-o的意思是or)
+find . -type f -name "*sgemm*" | xargs wc -l # 搜索后，显示每个文件有多少行
+find src -name "*.cpp" -exec ls -a {} + # 这一句是啥意思，我忘了备注了，之后查到后再备注。。。
+```
+找出当前目录下所有log文件，且不是bert*.log的，删除掉
+`find . -type f -name '*.log' -not -name 'bert*.log' -delete`
+
+`ls **/*.cpp **/*.h`
+
+如果已经有了一个文件列表（每个文件单独一行）位于my_file中，要在当前目录下查找这些文件，并且把找到的结果存入outputfile中：
+```
+find . | fgrep -f my_file > outputfile
+```
+
+# Grep
+
+***
+
+在当前目录下，搜索只要小写的generate单词的指定后缀的文件。
+```
+grep -wrn --include=\*.{cc,cu,cuh,h} "generate"
+```
+类似的，也可以去掉要搜索的后缀
+```
+grep -wrn --exclude=*.{md,bzl,proto,pbtxt} "generate" .
+grep "\<hub\>" /usr/dict/words
+grep -wrn --include=\*.{cc,cu,cuh,h} --exclude-dir={util,summary} "generate" .
+```
+搜索多个patterns：grep支持3种regex syntaxes: Basic, Entended, Perl-compatible.
+```
+grep 'pattern\|pattern2' file 这是basic
+grep -E 'pattern1|pattern2' file 这是Entended
+```
+
+# How to save terminal output to a file?
+---
+```
+SomeCommand > SomeFile.txt 
+
+append:
+SomeCommand >> SomeFile.txt
+
+if want stderr as well:
+SomeCommand &> SomeFile.txt  
+SomeCommand &>> SomeFile.txt
+
+if only want stderr:
+command 2> output.txt
+command 2>> output.txt
+
+both stderr and output displayed on the console and in a file:
+SomeCommand 2>&1 | tee SomeFile.txt
+
+Redirect:
+command >file 2>&1 输出stderr和stdout到file
+```
+
+# 查看有哪些大的文件
+便于删除无用数据等，比如ixUmd.log会变得很大，尤其是training的时候
+---
+```
+du -hsx * | sort -rh | head -10
+du command -h option : display sizes in human readable format (e.g., 1K, 234M, 2G).
+du command -s option : show only a total for each argument (summary).
+du command -x option : skip directories on different file systems.
+sort command -r option : reverse the result of comparisons.
+sort command -h option : compare human readable numbers. This is GNU sort specific option only.
+head command -10 OR -n 10 option : show the first 10 lines.
+```
+
+# apt相关命令
+---
+大多数的标准的软件都会以一个包的形式存在。可以用以下命令搜索，比如：
+```
+apt-cache search fftw
+sudo apt-get install libfftw3-dev
+```
+
+# scp命令
+---
+```
+从服务器下载单个文件
+scp username@servername:/path/filename /tmp/local_destination
+下载目录
+scp -r username@servername:remote_dir/ /tmp/local_dir 
+举例：
+scp -r train_data xx.xxx@10.202.x.xx:/home/xx.xxx/tests
+```
+
+# rsync命令
+---
+scp是相当于复制，黏贴，如果有的话是覆盖，比较耗时间，不智能。
+rsync是复制，如果有重复的文件，会直接跳过，而且他自己的算法优化。
+```
+-v : verbose
+-r : copies data recursively (but don’t preserve timestamps and permission while transferring data
+-a : archive mode, archive mode allows copying files recursively and it also preserves symbolic links, file permissions, user & group ownerships and timestamps
+-z : compress file data
+-h : human-readable, output numbers in a human-readable format
+--progress: show progress
+--include
+--exclude
+--delete:If a file or directory not exist at the source, but already exists at the destination, you might want to delete that existing file/directory at the target while syncing
+--max-size
+--remove-source-files
+--dry-run
+举例：
+rsync -avz rpmpkgs/ root@192.168.0.101:/home/
+rsync -avzhe ssh --progress /home/rpmpkgs root@192.168.0.100:/root/rpmpkgs
+```
+
+# Bash从文件路径中获取文件名
+命令是basename,从路径中取出目录以及后缀名。
+```
+$basename OPTION NAME [SUFFIX]
+```
+例子：
+```
+path="/var/www/html/test.php"
+name=$(basename "$path" ".php")
+echo "$name"
+```
+这里用"$path"的原因是，防止path里面有空格存在
+```
+OPTION：
+-a, --multiple:添加多个路径
+-s, --suffix: 后缀 $basename -s .html kt.html
+```
+
+# Bash脚本判断一个变量如果不是以某些字符串开头，则执行something
+---
+```
+if [[ ! $PHONE_TYPE =~ ^(NORTEL|NEC|CISCO)$ ]]; then 
+  echo "Phone type must be nortel, cisco or nec."
+fi
+
+^ - match a string at the beginning of line
+$ - match end
+=~ - Bash's built-in regex comparison operator
+```
+
+
+# 在一个if判断里添加多个表达式，考虑使用[[ ]]，因为更morden的写法
+```
+for g in 1 2 3
+do
+    for c in 123 456 789
+    do
+        if [[ ( "$g" -eq 1 && "$c" = "123" ) || ( "$g" -eq 2 && "$c" = "456" ) ]]
+        then echo "g = $g; c = $c; true"
+        else echo "g = $g; c = $c; false"
+        fi
+    done
+done
+```
+
+# dmesg信息
+---
+```
+dmesg -xT
+-x: (decode) shows facility and level as human-readable prefixes
+-T: Human readable timestamps
+--follow: watching live events
+
+dmesg | grep -E "memory|tty|dma"
+```
+
+# wget命令
+关于目录：
+```
+-nd: --no-directories，不创建任何层级目录，全都保存在当前目录下，重名的会在后缀上添加数字。
+-nH: --no-host-directories, 禁止创建域名前缀目录。因为默认使用-r选项后，比如http://ai.iluvatar.cn/会创建一个ai.iluvatar.cn的域名父目录。
+--cut-dirs=number: 忽略number个目录。通常配合-r使用。
+比如，ftp://ftp.xemacs.org/pub/xemacs/，使用-r后，会保存在ftp.xemacs.org/pub/xemacs/。
+即便前面的-nH可以取消掉ftp.xemacs.org/部分，但是你的目录里还是有pub/xemacs部分。
+此时，可以配合使用--cut-dirs来控制你要的文件目录模样。
+```
+```
+No options        -> ftp.xemacs.org/pub/xemacs/
+-nH               -> pub/xemacs/
+-nH --cut-dirs=2  -> .
+-nH --cut-dirs=1  -> xemacs/
+--cut-dirs=1      -> ftp.xemacs.org/xemacs/
+注意，xemacs目录底下的子目录并不会被忽略掉，而是会被创建的。这也是改命令和-nd的区别。
+-P prefix: --directory-prefix=prefix 添加目录前缀。
+-np: --np-parent
+```
+```
+wget使用代理的方法
+For all users of the system via the /etc/wgetrc,
+or for the user only with the ~/.wgetrc file:
+
+use_proxy=yes
+http_proxy=127.0.0.1:8080
+https_proxy=127.0.0.1:8080
+
+or via -e options placed after the URL:
+wget ... -e use_proxy=yes -e http_proxy=127.0.0.1:8080 ...
+```
+
+# 压缩/解压缩tar 最基本的命令
+---
+```
+tar cvf file.tar *.c
+tar xcf file.tar [-C dst_dir]
+
+tar cvfz file.tar.gz *.c
+tar xvfz file.tar.gz
+
+// 压缩后比gzip的大小更小，但是可能更耗时
+tar cvfj file.tar.tbz *.c
+tar xcfj file.tar.tbz
+```
