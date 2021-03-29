@@ -88,3 +88,15 @@ mx - Set mark x at the current cursor position.
 '. - Jump to the last-changed line.
 % - Jump to the corresponding item, e.g. from on open brace to its matching closing brace.
 ```
+
+# Tab settings in Vim
+---
+关于tab的设置，一共有4个参数是相关的：
+* `tabstop `answers the question: how many columns of whitespace is a `\t` char worth? Think of a set of vertical lines running down the length of your paper.
+* `shiftwidth `answers the question: how many columns of whitespace a “level of indentation” is worth?
+* `softtabstop `answers the question: how many columns of whitespace is a `tab `keypress or a `backspace `keypress worth?
+* Setting `expandtab `means that you never wanna see a `\t` again in your file — rather, tabs keypresses will be expanded into spaces
+绝大多数情况下，你希望这4个设置的值是相同的，比如是2或者4。我在~/.vimrc中已经配置了全局的vim。但是某一些文件，比如shell里，按照google风格，tab应该是2个空格，需要只针对.sh文件起作用，该怎么设置？（待查阅）临时的方法是，在该文件中修改：
+```
+:set ts=2 sw=2 sts=2 et
+```
