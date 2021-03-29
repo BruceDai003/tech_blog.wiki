@@ -40,6 +40,10 @@ grep -wrn --include=\*.{cc,cu,cuh,h} --exclude-dir={util,summary} "generate" .
 grep 'pattern\|pattern2' file 这是basic
 grep -E 'pattern1|pattern2' file 这是Entended
 ```
+在算子批量测试的时候，会输出日志文件到logs文件夹中，我需要获取哪些文件里不包含PASSED字样的，如何做到？
+```
+grep -riL "PASSED" .
+```
 
 # How to save terminal output to a file?
 ---
