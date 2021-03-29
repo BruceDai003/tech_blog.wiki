@@ -85,7 +85,7 @@ head command -10 OR -n 10 option : show the first 10 lines.
 ```
 find . -type f -name 'coco_train.record*' -exec du -ch {} + | grep total
 ```
-顺便熟悉了一下`-exec {} + `的(用法)[https://unix.stackexchange.com/questions/195939/what-is-meaning-of-in-finds-exec-command]：
+顺便熟悉了一下`-exec {} + `的[用法](https://unix.stackexchange.com/questions/195939/what-is-meaning-of-in-finds-exec-command)：
 使用`-exec/execdir` 必须配合`;`或者`+`来表示命令的结束。两者的区别是： `;`会对前面得到的结果中每一个分别执行命令，而`+`是对整个结果一起执行一个命令。
 例子：
 ```
