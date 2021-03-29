@@ -15,5 +15,5 @@
 
 方案二：
 使用Emojis来对一些文本进行标记，比如：
-:+1:, :-1:, :fire:NEW:fire:, :warning:WARNING:warning:
+:+1:, :-1:, :fire:**NEW**:fire:, :warning:**WARNING**:warning:, :red_circle:**IMPORTANT**:red_circle:.
 (github emojis)[https://gist.github.com/rxaviers/7360908]
