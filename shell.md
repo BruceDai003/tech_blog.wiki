@@ -79,7 +79,7 @@ head command -10 OR -n 10 option : show the first 10 lines.
 遇到一个情况，在当前目录下有很多`coco_train.record*`的文件，另外还有一个文件夹raw-data，里面有很多原始的数据，包括压缩包，解压后的一些目录和文件等，很大。
 比如，我现在想统计当前目录下的`coco_train.record*`文件一共有多大，怎么做？
 ```
-find . -type f -name 'coco_tra in.record*' -exec du -ch {} + | grep total
+find . -type f -name 'coco_train.record*' -exec du -ch {} + | grep total
 ```
 顺便熟悉了一下`-exec {} + `的(用法)[https://unix.stackexchange.com/questions/195939/what-is-meaning-of-in-finds-exec-command]：
 使用`-exec/execdir` 必须配合`;`或者`+`来表示命令的结束。两者的区别是： `;`会对前面得到的结果中每一个分别执行命令，而`+`是对整个结果一起执行一个命令。
@@ -96,7 +96,7 @@ Arg: /etc/rc.common /etc/rc.common~previous /etc/rc.local /etc/rc.netboot
 ```
 所以上面那句也可以使用：
 ```
-u -ch coco_train.record-000*  | grep total
+du -ch coco_train.record-000*  | grep total
 ```
 
 
