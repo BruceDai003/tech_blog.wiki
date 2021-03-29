@@ -15,5 +15,5 @@
 
 方案二：
 使用Emojis来对一些文本进行标记，比如：
-:+1:, 👎 
+:+1, :-1
 (github emojis)[https://gist.github.com/rxaviers/7360908]
