@@ -2,7 +2,7 @@
 
 ***
 
-* C++ 模板 | 容器 | STL算法
+* C++ 模板 | 容器 | STL算法 | [定义和声明](https://github.com/BruceDai003/tech_blog/wiki/C#%E5%AE%9A%E4%B9%89%E5%92%8C%E5%A3%B0%E6%98%8E) |
 * Python
 
 # 1 OS
