@@ -39,7 +39,7 @@ C++支持分离式编译(separate compilation)机制，该机制允许将程序�
 
 如果想声明一个变量而非定义它，就要在变量前面加上关键字`extern`，而且不要显式初始化变量：
 ```
-exter int i; // 声明而非定义i
+extern int i; // 声明而非定义i
 int j; // 声明并定义
 ```
 任何包含了显式初始化的声明即成为定义。对于`extern`声明的变量，如果赋初值，就抵消了`extern`的作用，就不再是声明，而是定义了：
@@ -48,25 +48,83 @@ extern double pi = 3.1416; // 定义
 ```
 如果在函数体内部，试图初始化一个由`extern`关键字标记的变量，将引发错误。
 
+以下资料来源于[cprogramming.com](https://www.cprogramming.com/declare_vs_define.html#:~:text=A%20declaration%20provides%20basic%20attributes,where%20that%20variable%20is%20stored.)
 
-# const和non const
----
-const对象一旦创建后其值就不能再改变，所以const对象必须初始化。
-对const类型的对象的操作，必须是不改变其内容的操作。
+## What it Means to Declare Something in C and C++
+When you declare a variable, a funciton, or even a class all you are doing is saying: there is something with this name, and it has this type. The compiler can then handle most(**but not all**) uses of that name without needing the full definition of that name. Declaring a value --without defining it -- allows you to write code that the compiler can understand without having to put all of the details. This is particularly useful if you are working with multiple source files, and you need to use a function in multiple files. You don't want to put the body of the function in multiple files, but you do need to provide a declaration for it.
 
-## 初始化和const
+## What it Means to Define something in C and C++
 
-其中有一个操作是初始化，如果利用一个对象去初始化另一个对象，则它们是不是const都无关紧要：
-```
-int i = 42;
-const int ci = i; // 正确： i的值被拷贝给ci
-int j = ci; // 正确：ci的值被拷贝给了j
-```
-尽管ci是整型常量，但无论如何ci中的值还是一个整型数。ci的常量特征仅仅在执行改变ci的操作时才会发挥作用。当用ci去初始化j时，根本无需在意ci是不是一个常量。拷贝一个对象的值并不会改变它，一旦拷贝完成，新的对象和原来的对象没什么关系了。
+Defining something means providing all of the necessary information to create that thing in its entirety. Defining a funciton means providing a function body; defining a class means giving all of the methods of the class and the fields. Once something is defined, that also counts as declaring it; so you can often both declare and define a function, class or variable at the same time. But you don't have to.
 
-## 默认状态下，const对象仅在文件内有效
+For example, having a declaration is often good enough for the compiler. You can write code like this:
 ```
-const int bufSize = 512;
+int func();
+
+int main()
+{
+    int x = func();
+}
+
+int func()
+{
+    return 2;
+}
 ```
-编译器会在编译过程中把用到该变量的地方都替换成对应的值。也就是说，编译器会找到代码中所有用到bufSize的地方，然后用512替换。
+
+Since the compiler knows the return value of func, and the number of arguments it takes, it can compile the call to func even though it doesn't yet have the definition. In fact, the definition of the method func could go into another file!
+
+You can also decalre a class without defining it
+```
+class MyClass;
+```
+Code that needs to knwo the **details** of what is in MyClass can't work -- you can't do this:
+```
+class MyClass;
+MyClass an_object;
+class MyClass
+{
+    int _a_field;
+};
+```
+Because the compiler needs to know **the size of the variable an_object**, and it can't do that from the declaration of MyClass; it needs the definition that shows up below.
+
+## Declaring and Defining Variables with Extern
+
+Most of the time, when you declare a variable, you are also providing the definition. What does it mean to define a variable, exactly? It means you are telling the compiler **where to create the storage for that variable**. For example, if you write:
+```
+int x;
+int main()
+{
+    x = 3;
+}
+```
+The line `int x;` both declares and defines the variable; it effectively says, "create a variable named x, of type int. Also the storage for the variable is that it is a global variable defined in the object file associated with this source file." That's kind of weird, isn't it? What is going on is that someone else could actually write a second source file that has this code:
+```
+extern int x;
+int func()
+{
+    x = 3;
+}
+```
+Now the use of **extern** is creating a declaration of a variable but NOT defining it; it is saying that the storage for the variable is somewhere else. Technically, you could even write code like this.
+```
+extern int x;
+int func()
+{
+    x = 3;
+}
+int x;
+```
+And now you have a declaration of x at the top of the program and a definition at the bottom. But usually extern is used when you want to access a global variable declared in another source file, as I showed above, and then link the two resulting object files together after compilation. Using extern to declare a global variable is pretty much the same thing as using a function declaration to declare a function in a header file. (In fact, you'd generally put extern in a header file rather than putting it in a source file.)
+
+In fact, if you put a variable into a header file and do not use extern, you will run into the inverse problem of an undefined symbol; you will have a symbol with multiple definitions, with an error like "redefinition of 'foo'". This will happen when the linker goes to link together multiple object files.
+
+## Common Cases
+
+If you want to use a function across multiple source files, you should declare the function in one head file (.h) and then put the function definition in one source file (.c or .cpp). All code that uses the function should include just the .h file, and you should link the result object files with the object file from compiling the source file.
+
+If you want to use a class in multiple files, you should put the class definition in a header file and define the class methods in a corresponding source file. (You can also use inline functions for the methods.)
+
+If you want to use a variable in multiple files, you should put the declaration of the variable using the extern keyword in one header file, and then include that header file in all source files that need that variable. Then you should put the definition of that variable in one source file that is linked with all the object files that use that variable.
 
