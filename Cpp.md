@@ -85,7 +85,7 @@ You can also decalre a class without defining it
 ```
 class MyClass;
 ```
-❌ Code that needs to knwo the **details** of what is in MyClass can't work. ❌  -- you can't do this:
+❌ Code that needs to know the **details** of what is in MyClass can't work. ❌  -- you can't do this:
 ```
 class MyClass;
 MyClass an_object;
@@ -95,6 +95,7 @@ class MyClass
 };
 ```
 Because the compiler needs to know **the size of the variable an_object**, and it can't do that from the declaration of MyClass; it needs the definition that shows up below.
+(注：所以，我们要把类本身的定义也写在头文件里，这样我们在import这个头文件的时候，就有了类的定义，就可以像上面那样声明相应的类的对象，来使用这个类了。因为有了类本身的定义之后，我们就可以知道它有哪些数据成员，应该给它分配多少的存储空间了。至于类的成员函数的实现，完全可以放在源文件当中，在链接的时候再去找就可以。)
 
 ## Declaring and Defining Variables with Extern
 
