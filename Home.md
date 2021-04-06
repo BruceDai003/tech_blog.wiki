@@ -2,7 +2,7 @@
 
 ***
 
-* C++ 模板 | 容器 | 算法 | [定义和声明](https://github.com/BruceDai003/tech_blog/wiki/C#%E5%AE%9A%E4%B9%89%E5%92%8C%E5%A3%B0%E6%98%8E) | [Const](https://github.com/BruceDai003/tech_blog/wiki/Cpp-%7C-Const) |
+* C++ 模板 | 容器 | 算法 | [定义和声明](https://github.com/BruceDai003/tech_blog/wiki/Cpp#%E5%AE%9A%E4%B9%89%E5%92%8C%E5%A3%B0%E6%98%8E) | [Const](https://github.com/BruceDai003/tech_blog/wiki/Cpp-%7C-Const) |
 * Python
 
 # 1 OS
