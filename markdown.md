@@ -14,6 +14,7 @@
 - ![#1589F0](https://via.placeholder.com/15/1589F0/000000?text=+) `#1589F0`
 
 方案二：
-使用Emojis来对一些文本进行标记，比如：
-:+1:, :-1:, :fire:**NEW**:fire:, :warning:**WARNING**:warning:, :red_circle:**IMPORTANT**:red_circle:.
-(github emojis)[https://gist.github.com/rxaviers/7360908]
+使用Emojis来对一些文本进行标记，比如：(用：开头，输入单词即可有提示)
+:+1:, :-1:, :fire:**NEW**:fire:, :warning:**WARNING**:warning:, :red_circle:**IMPORTANT**:red_circle:, :green_circle:, :yellow:circle:.
+:x:, :0:, :02:, :stop_sign:, :no_entry:, :100:, :zero:, :one:, :two:, ✔️ , ✅ , :bell:, 🔺 , 🔻 
+(github emojis)[https://gist.github.com/rxaviers/7360908], (github emojis2)[https://github.com/onmyway133/emoji]
