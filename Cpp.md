@@ -136,3 +136,122 @@ If you want to use a class in multiple files, you should put the class definitio
 
 If you want to use a variable in multiple files, you should put the declaration of the variable using the extern keyword in one header file, and then include that header file in all source files that need that variable. Then you should put the definition of that variable in one source file that is linked with all the object files that use that variable.
 
+## Tensorflow源码例子
+
+在`tensorflow/tensorflow/core/kernels`目录下，使用`grep -wrn "extern"`搜索，有大量使用`extern`的代码。
+```
+...
+where_op.cc:220:  extern template struct NumTrue<GPUDevice, T, Tindex>
+where_op.cc:238:  extern template struct Where<GPUDevice, Dims, T, Tindex>;
+```
+但是，大多数都是.cc的文件，头文件比较少。不妨以`where_op`为例，探究一下。
+```
+ll where_op*
+```
+结果：
+```
+-rw-r--r-- 1 root root 14102 Mar 26 06:53 where_op.cc
+-rw-r--r-- 1 root root  2374 Mar 26 06:53 where_op.h
+-rw-r--r-- 1 root root 13694 Mar 26 06:53 where_op_gpu.cu.h
+-rw-r--r-- 1 root root   774 Mar 26 06:53 where_op_gpu_impl_1.cu.cc
+-rw-r--r-- 1 root root   774 Mar 26 06:53 where_op_gpu_impl_2.cu.cc
+-rw-r--r-- 1 root root   774 Mar 26 06:53 where_op_gpu_impl_3.cu.cc
+-rw-r--r-- 1 root root   774 Mar 26 06:53 where_op_gpu_impl_4.cu.cc
+-rw-r--r-- 1 root root   774 Mar 26 06:53 where_op_gpu_impl_5.cu.cc
+-rw-r--r-- 1 root root   774 Mar 26 06:53 where_op_gpu_impl_6.cu.cc
+-rw-r--r-- 1 root root   774 Mar 26 06:53 where_op_gpu_impl_7.cu.cc
+-rw-r--r-- 1 root root   774 Mar 26 06:53 where_op_gpu_impl_8.cu.cc
+```
+比如这个声明的模板类Where，先看看where_op.cc文件：
+```
+#define DECLARE_GPU_WHERE_INDEX(Dims, T, Tindex)                  \
+  template <>                                                     \
+  Status Where<GPUDevice, Dims, T, Tindex>::Compute(              \
+      OpKernelContext* ctx, const GPUDevice& d,                   \
+      typename TTypes<T, Dims>::ConstTensor input,                \
+      typename TTypes<int64>::Matrix output, Tindex* found_true); \
+  extern template struct Where<GPUDevice, Dims, T, Tindex>;
+#define DECLARE_GPU_WHERE(Dims, T)         \
+  DECLARE_GPU_WHERE_INDEX(Dims, T, int32); \
+  DECLARE_GPU_WHERE_INDEX(Dims, T, int64);
+
+#define DECLARE_GPU_WHERE_TYPES(T) \
+  DECLARE_GPU_WHERE(1, T);         \
+  DECLARE_GPU_WHERE(2, T);         \
+  DECLARE_GPU_WHERE(3, T);         \
+  DECLARE_GPU_WHERE(4, T);         \
+  DECLARE_GPU_WHERE(5, T);         \
+  DECLARE_GPU_WHERE(6, T);         \
+  DECLARE_GPU_WHERE(7, T);         \
+  DECLARE_GPU_WHERE(8, T);
+
+TF_CALL_WHERE_GPU_TYPES(DECLARE_GPU_WHERE_TYPES);
+
+#undef DECLARE_GPU_WHERE_TYPES
+#undef DECLARE_GPU_WHERE
+#undef DECLARE_GPU_WHERE_INDEX
+```
+有点复杂，这里涉及到了几个宏，本来只想看个简单的例子，结果给我一大堆宏。
+那就来吧，一层一层追溯一下。
+首先，macro DECLARE_GPU_WHERE_INDEX是一个声明，声明了2个东西，一个是模板特例化的Where::Compute方法，另外是where。
+第二，macro DECLARE_GPU_WHERE会调用2次DECLARE_GPU_WHERE_INDEX，分别对int32和int64。
+第三，macro DECLAER_GPU_WHERE_TYPES会调用8次DECLARE_GPU_WHERE_INDEX，分别对Dims=1 ~ 8使用。
+最后，macro TF_CALL_WHERE_GPU_TYPES会接受前面的DECLAER_GPU_WHERE_TYPES作为参数。得去看看这个宏的定义。
+找到了，在where_op.h文件中一开头：
+```
+#define TF_CALL_WHERE_GPU_TYPES(m) \
+  TF_CALL_int8(m);                 \
+  TF_CALL_uint8(m);                \
+  TF_CALL_int64(m);                \
+  TF_CALL_float(m);                \
+  TF_CALL_double(m);               \
+  TF_CALL_complex64(m);            \
+  TF_CALL_complex128(m);           \
+  TF_CALL_bool(m);
+```
+也就是说会对传参m分别调用一些列的宏，这些宏看名字，应该是针对不同的数据类型，调用这个宏。去看一下其中一个例子TF_CALL_float(m)吧。
+位于register_types.h文件中：
+```
+#define TF_CALL_float(m) m(float)
+```
+果然，直接对传入的宏`m`，给它一个参数`float`。也就是说，比如`DECLARE_GPU_WHERE(1, T);`被换成`DECLARE_GPU_WHERE(1, float);`进一步的，变成`DECLARE_GPU_WHERE_INDEX(1, float, int32);`以及`DECLARE_GPU_WHERE_INDEX(1, float, int64);`最后变成对前面的`Where::Compute`方法和`where`的声明。
+这里有点像for循环的感觉。
+ps，另外，这个register_types.h文件一开头也说明了`TF_CALL_XXX_TYPES(m)`的用途，用法：
+```
+// Each of these TF_CALL_XXX_TYPES(m) macros invokes the macro "m" multiple
+// times by passing each invocation a data type supported by TensorFlow.
+//
+// The different variations pass different subsets of the types.
+// TF_CALL_ALL_TYPES(m) applied "m" to all types supported by TensorFlow.
+// The set of types depends on the compilation platform.
+//.
+// This can be used to register a different template instantiation of
+// an OpKernel for different signatures, e.g.:
+/*
+   #define REGISTER_PARTITION(type)                                      \
+     REGISTER_KERNEL_BUILDER(                                            \
+         Name("Partition").Device(DEVICE_CPU).TypeConstraint<type>("T"), \
+         PartitionOp<type>);
+   TF_CALL_ALL_TYPES(REGISTER_PARTITION)
+   #undef REGISTER_PARTITION
+*/
+```
+常被用来注册OpKernel的不同的模板实例化。
+
+回到extern的问题上，看了一下，是在where_op.h头文件中有Where类的定义，里面只有一个方法，即Compute。Compute方法的具体定义不在这个头文件里。
+针对GPUDevice版本的Compute是在where_op_gpu.cu.h。并且最后也有一些类似的宏定义：
+```
+#define DECLARE_GPU_SPEC_INDEX(Dims, T, TIndex) \
+  template struct Where<GPUDevice, Dims, T, TIndex>
+
+#define DECLARE_GPU_SPEC(T)                           \
+  DECLARE_GPU_SPEC_INDEX(GPU_PROVIDED_DIM, T, int32); \
+  DECLARE_GPU_SPEC_INDEX(GPU_PROVIDED_DIM, T, int64)
+
+TF_CALL_WHERE_GPU_TYPES(DECLARE_GPU_SPEC);
+
+#undef DECLARE_GPU_SPEC
+#undef DECLARE_GPU_SPEC_INDEX
+```
+这里也是:red_circle:定义:red_circle:了一堆Where类，只是模板的参数不同而已。
+只是我不明白前面那个where_op.cc里为什么要声明Where呢？没有看到它里面对Where的使用啊。
