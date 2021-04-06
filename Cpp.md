@@ -85,7 +85,7 @@ You can also decalre a class without defining it
 ```
 class MyClass;
 ```
-Code that needs to knwo the **details** of what is in MyClass can't work -- you can't do this:
+❌ Code that needs to knwo the **details** of what is in MyClass can't work. ❌  -- you can't do this:
 ```
 class MyClass;
 MyClass an_object;
