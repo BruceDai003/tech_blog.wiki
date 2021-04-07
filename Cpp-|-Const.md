@@ -25,11 +25,12 @@ const int bufSize = 512;
 某些时候有这样一种const变量，它的初始值不是一个常量表达式，但是又确实有必要在文件间共享。这种情况下，我们不希望编译器为每个文件分别生成独立的变量。相反，我们想让这类const对象想其他（非常量）对象一样工作，也就是说，只在一个文件中定义const，其他多个文件中声明并使用它。
 
 解决的方法是，对于const变量不管是声明还是定义都添加extern关键字，这样只需定义一次就可以了：
+```
 // file_1.cc定义并初始化了一个常量，该常量能被其他文件访问
-exter const int bufSize = fcn();
+extern const int bufSize = fcn();
 // file_1.h头文件
 extern const int bufSize; // 与file_1.cc中定义的bufSize是同一个
-
+```
 如上述程序所示，file_1.cc定义并初始化了bufSize。因为这条语句包含了初始值，所以它（显然）是一次定义。然而，因为bufSize是一个常量，必须用extern加以限定使其被其他文件使用。
 
 file_1.h头文件中的声明也由extern做了限定，其作用是指明bufSize并非本文件所独有，它的定义将在别处出现。
