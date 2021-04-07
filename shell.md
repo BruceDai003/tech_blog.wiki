@@ -242,7 +242,7 @@ wget ... -e use_proxy=yes -e http_proxy=127.0.0.1:8080 ...
 ---
 ```
 tar cvf file.tar *.c
-tar xcf file.tar [-C dst_dir]
+tar xvf file.tar [-C dst_dir]
 
 tar cvfz file.tar.gz *.c
 tar xvfz file.tar.gz
