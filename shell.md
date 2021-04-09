@@ -259,3 +259,16 @@ tar xcfj file.tar.tbz
 `jlremote`(已经在服务器上使用了alias，可以自己去查看代码)
 本地执行
 `ssh -CNL localhost:3456:localhost:3456 lwdai@10.201.40.22`
+
+# export to bash
+添加到末尾
+```
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/your/custom/path/
+```
+写到bashrc里：
+```
+echo 'export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/your/custom/path/' >> ~/.bashrc
+```
+
+
+
