@@ -20,7 +20,7 @@ add_library(<name> [STATIC | SHARED | MODULE]
             [source1] [source2 ...])
 ```
 这里可以指定要编译得到的库是静态的，动态的，或者是一个module。静态的就是在编译的阶段嵌入到相应的调用的源码里，动态的就是在链接的时候，动态调用。`MODULE`的没有怎么接触，看介绍也是在运行时动态加载的。
-* [target_link_libraries(hello_binary PRIVATE hellp_library)] (https://cmake.org/cmake/help/v3.18/command/target_link_libraries.html?highlight=target_link_libraries#command:target_link_libraries) | 
+* [target_link_libraries(hello_binary PRIVATE hellp_library)](https://cmake.org/cmake/help/v3.18/command/target_link_libraries.html?highlight=target_link_libraries#command:target_link_libraries) | 
 
 
 # Variables
