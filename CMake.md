@@ -5,7 +5,22 @@
 * [cmake_minimum_required(VERSION 3.5)](https://cmake.org/cmake/help/v3.18/command/cmake_minimum_required.html?highlight=cmake_minimum_required) | 最低版本，其实也可以设置最高版本。
 * [project(hello_cmake)](https://cmake.org/cmake/help/v3.18/command/project.html?highlight=project) | 设置project的名字，同时存入PORJECT_NAME变量，如果是顶层的CMakeLists.txt中使用，也会存入变量CMAKE_PROJECT_NAME。另外，PROJECT_SOURCE_DIR的值变成hello_cmake_SOURCE_DIR, PROJECT_BINARY_DIR的值变成hello_cmake_BINARY_DIR。另外还有一些可选参数，比如VERSION, DESCRIPTION, LANGUAGES等等，缺省值为空的string。
 * [add_executable(hello_cmake main.cpp)](https://cmake.org/cmake/help/v3.18/command/add_executable.html?highlight=add_executable#command:add_executable) | 从源文件构建一个可执行文件目标hello_cmake，可以跟多个源文件。
-* [set(SOURCES src/Hello.cpp sec/main.cpp)](https://cmake.org/cmake/help/v3.18/command/set.html?highlight=set#command:set) | 设置变量：可以是普通变量，缓存变量或者环境变量。如果不指定值，相当于进行unset操作。[对于CMake的变量的解释]()
+* [set(SOURCES src/Hello.cpp sec/main.cpp)](https://cmake.org/cmake/help/v3.18/command/set.html?highlight=set#command:set) | 设置变量：可以是普通变量，缓存变量或者环境变量。如果不指定值，相当于进行unset操作。[对于CMake的变量的解释](https://github.com/BruceDai003/tech_blog/wiki/CMake#variables)
+* [target_include_directories(target PRIVATE ${PROJECT_SOURCE_DIR}/include)](https://cmake.org/cmake/help/v3.18/command/target_include_directories.html?highlight=target_include_directories#command:target_include_directories) | 编译target的时候，引入该目录。其中<target>必须是通过命令`add_executable()`或者`add_library()`创建的，并且不能是一个`ALIAS target`。这里就相当于对clang++/g++添加了 -I/${PROJECT_SOURCE_DIR}/include的选项。
+```
+target_include_directories(<target> [SYSTEM] [BEFORE]
+  <INTERFACE|PUBLIC|PRIVATE> [items1...]
+  [<INTERFACE|PUBLIC|PRIVATE> [items2...] ...])
+```
+如果`BEFORE`指定了，那么内容会以往前添加，而不是默认往后追加的方式来设置。
+* [add_library(hello_library STATIC src/Hello.cpp)](https://cmake.org/cmake/help/v3.18/command/add_library.html?highlight=add_library#command:add_library) | 添加一个库target。其中source files可以忽略不写，之后再用`target_sources()`来添加。
+```
+add_library(<name> [STATIC | SHARED | MODULE]
+            [EXCLUDE_FROM_ALL]
+            [source1] [source2 ...])
+```
+这里可以指定要编译得到的库是静态的，动态的，或者是一个module。静态的就是在编译的阶段嵌入到相应的调用的源码里，动态的就是在链接的时候，动态调用。`MODULE`的没有怎么接触，看介绍也是在运行时动态加载的。
+* [target_link_libraries(hello_binary PRIVATE hellp_library)] (https://cmake.org/cmake/help/v3.18/command/target_link_libraries.html?highlight=target_link_libraries#command:target_link_libraries) | 
 
 
 # Variables
@@ -14,9 +29,11 @@
 
 变量都有动态范围。对变量的`set`或者`unset`都会在当前范围产生一个绑定：
 *Function Scope*
+
 使用`function()`命令产生的命令，会产生新的绑定范围。
 
 *Directory Scope*
+
 每一个目录都有自己的变量绑定。
 
 *Persistent Cache*
