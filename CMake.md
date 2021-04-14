@@ -20,8 +20,24 @@ add_library(<name> [STATIC | SHARED | MODULE]
             [source1] [source2 ...])
 ```
 这里可以指定要编译得到的库是静态的，动态的，或者是一个module。静态的就是在编译的阶段嵌入到相应的调用的源码里，动态的就是在链接的时候，动态调用。`MODULE`的没有怎么接触，看介绍也是在运行时动态加载的。
-* [target_link_libraries(hello_binary PRIVATE hellp_library)](https://cmake.org/cmake/help/v3.18/command/target_link_libraries.html?highlight=target_link_libraries#command:target_link_libraries) | 
+* [target_link_libraries(hello_binary PRIVATE hello_library)](https://cmake.org/cmake/help/v3.18/command/target_link_libraries.html?highlight=target_link_libraries#command:target_link_libraries) | 给目标hello_binary这个可执行文件添加一个静态库libhello_library.a。注意，这里的PRIVATE权限说明，如果有别的target，添加了hello_binary作为它的include_xxx，那么这个hello_library并不会作为那个target的链接的库。并且，如果hello_library这个库target如果它的include_directories是PUBLIC或者INTERFACE类型的，会被hello_binary给include进去。
+另外:
+```
+add_executable(hello_binary
+    src/main.cpp
+)
 
+target_link_libraries( hello_binary
+    PRIVATE
+        hello_library
+)
+```
+编译器调用的命令是：
+```
+/usr/bin/c++ CMakeFiles/hello_binary.dir/src/main.cpp.o -o hello_binary -rdynamic libhello_library.a
+```
+
+* [add_library(hello::library ALIAS hello_library)](https://cmake.org/cmake/help/v3.18/command/add_library.html?highlight=add_library#alias-libraries) | 添加一个alias target，hello::library。但是这个target并不会作为生成的make的target。
 
 # Variables
 ---
