@@ -31,4 +31,4 @@
 * 图像分类 |
 * 目标检测 |
 * 语言模型 |
-* 性能测试 |
+* 性能测试 |https://github.com/Tianxiaomo/pytorch-YOLOv4/issues/254
