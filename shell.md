@@ -270,5 +270,18 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/your/custom/path/
 echo 'export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/your/custom/path/' >> ~/.bashrc
 ```
 
+# 随机选取文本打印
 
+从一个文件中随机选择一些行，打印出来。
+```
+shuf -n 10 voc_train.txt
+```
+或者用`awk`脚本语言
+```
+cat voc_train.txt | awk 'BEGIN {srand()} !/^$/ { if (rand() <= .001) print $0}
+```
+随机选取大约0.1%的内容打印出来。这个是用固定大小的内存，而前面的shuf会占用更大内存。
 
+# awk命令
+
+# paste命令
