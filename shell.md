@@ -10,6 +10,7 @@ find . -type f -name "*.conf"
 find path/to/dir -name "*.cc" -o -name "*.cpp" （-o的意思是or)
 find . -type f -name "*sgemm*" | xargs wc -l # 搜索后，显示每个文件有多少行
 find src -name "*.cpp" -exec ls -a {} + # 这一句是啥意思，我忘了备注了，之后查到后再备注。。。
+find <path> -regextype egrep -regex '.*file([0-5][0-9]|6[0-7])\.txt' # 找到0~67的后缀的
 ```
 找出当前目录下所有log文件，且不是bert*.log的，删除掉
 `find . -type f -name '*.log' -not -name 'bert*.log' -delete`
