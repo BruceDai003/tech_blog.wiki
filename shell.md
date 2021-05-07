@@ -149,6 +149,32 @@ rsync -avzhe ssh --progress /home/rpmpkgs root@192.168.0.100:/root/rpmpkgs
 # rm
 ---
 `sudo rm -r !(*.tgz)` # 删除除了tgz后缀的其他文件
+如果要删除以5 ~ 9结尾的文件，比如：
+```
+$ ls
+yolov3_ckpt_0.pth
+yolov3_ckpt_1.pth
+yolov3_ckpt_2.pth
+yolov3_ckpt_3.pth
+yolov3_ckpt_4.pth
+yolov3_ckpt_5.pth
+yolov3_ckpt_6.pth
+yolov3_ckpt_7.pth
+yolov3_ckpt_8.pth
+yolov3_ckpt_9.pth
+yolov3_coco.pth
+yolov3_voc_init.pth
+yolov3_voc_pretrain.pth
+```
+执行：
+```
+ls | grep -P ".*_[5-9].*" | xargs -d"\n" rm
+```
+```
+$ ls
+v2                 yolov3_ckpt_1.pth  yolov3_ckpt_3.pth  yolov3_coco.pth      yolov3_voc_pretrain.pth
+yolov3_ckpt_0.pth  yolov3_ckpt_2.pth  yolov3_ckpt_4.pth  yolov3_voc_init.pth
+```
 
 # Bash从文件路径中获取文件名
 命令是basename,从路径中取出目录以及后缀名。
