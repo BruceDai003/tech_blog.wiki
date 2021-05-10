@@ -66,6 +66,8 @@ To match the lines not matching the pattern, add an exclamation mark (!) before 
 
 `:g/^\s*$/d `- Remove all blank lines. Unlike the previous command, this also removes the blank lines that have zero or more whitespace characters (`\s*`)
 
+`:g/<pattern>/-1d` - Remove the line before the line containing <pattern>.
+
 # Vim Cursor move
 ---
 ```
