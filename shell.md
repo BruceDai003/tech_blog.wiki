@@ -14,14 +14,39 @@ find <path> -regextype egrep -regex '.*file([0-5][0-9]|6[0-7])\.txt' # 找到0~6
 find your-directory/ -name 'A*[0-9][0-9]' -delete
 ```
 找出当前目录下所有log文件，且不是bert*.log的，删除掉
-`find . -type f -name '*.log' -not -name 'bert*.log' -delete`
+```
+find . -type f -name '*.log' -not -name 'bert*.log' -delete
+```
+
+找出所有包含`b`的文件名，但是不在`.git`文件夹下的：
+```
+find -path ./git -prune -o -type f -name '*b*' -print
+```
+
+过滤多个文件夹
+```
+$ find / -path /foo/bar/baz  -prune  -o \
+         -path /abc/def      -prune  -o \
+         -path /usr/include  -prune  -o \
+         -print
 
 `ls **/*.cpp **/*.h`
-
+```
 如果已经有了一个文件列表（每个文件单独一行）位于my_file中，要在当前目录下查找这些文件，并且把找到的结果存入outputfile中：
 ```
 find . | fgrep -f my_file > outputfile
 ```
+find找出在一段时间内修改过的文件
+1. 找出过去5分钟内修改过的
+```
+find . -cmin -5
+```
+注意，是`-5`代表过去5分钟内；如果是`5`，就是准确的5分钟前修改过的；如果是`+5`，就是大于5分钟之前修改过的。
+2. 找出过去7天内修改过的
+```
+find . -ctime -7
+```
+
 
 # Grep
 
