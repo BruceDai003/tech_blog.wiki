@@ -339,7 +339,3 @@ shuf -n 10 voc_train.txt
 cat voc_train.txt | awk 'BEGIN {srand()} !/^$/ { if (rand() <= .001) print $0}
 ```
 随机选取大约0.1%的内容打印出来。这个是用固定大小的内存，而前面的shuf会占用更大内存。
-
-# awk命令
-
-# paste命令
