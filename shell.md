@@ -47,6 +47,35 @@ find . -cmin -5
 find . -ctime -7
 ```
 
+如何把一个文件夹Downloads下的文件都移动到另外一个文件夹Videos底下？
+1. 移动所有文件包括子文件夹
+```
+mv -v Downloads/* Videos/
+
+# 或者用，如果遇到同名的，也会自动重命名
+find /src/dir -type f -exec mv --backup=numbered -t /dst/dir {} +
+```
+
+2. 移动所有文件（不包括文件夹）：
+```
+find Downloads/ -type f -print0 | xargs -0 mv -t Videos
+```
+
+3. 移动Downloads底下所有的文件，但是不包括子文件夹下的文件：
+```
+find Downloads/ -maxdepth 1 -type f -print0 | xargs -0 mv -t Videos
+```
+注意，上面的`-maxdepth 1`表明`find`只会搜索Downloads文件夹下一层，你也可以指定其他数字。
+
+怎样统计每一个目录底下的文件个数？
+```
+find . -type f | cut -d/ -f2 | sort | uniq -c
+注释：
+find . -type f to find all items of the type file, in current folder and subfolders
+cut -d/ -f2 to cut out their specific folder
+sort to sort the list of foldernames
+uniq -c to return the number of times each foldername has been counted
+```
 
 # Grep
 
