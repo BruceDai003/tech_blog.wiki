@@ -339,3 +339,49 @@ shuf -n 10 voc_train.txt
 cat voc_train.txt | awk 'BEGIN {srand()} !/^$/ { if (rand() <= .001) print $0}
 ```
 随机选取大约0.1%的内容打印出来。这个是用固定大小的内存，而前面的shuf会占用更大内存。
+
+# crontab
+可以用来定时执行命令
+```
+crontab -e
+```
+进入编辑器，在里面添加一条命令。
+按照如下格式添加：
+```
+MIN HOUR DOM MON DOW CMD
+```
+其中：
+Field    Description    Allowed Value
+MIN      Minute field    0 to 59
+HOUR     Hour field      0 to 23
+DOM      Day of Month    1-31
+MON      Month field     1-12
+DOW      Day Of Week     0-6
+CMD      Command         Any command to be executed.
+
+*	any value
+,	value list separator
+-	range of values
+/	step values
+@yearly	(non-standard)
+@annually	(non-standard)
+@monthly	(non-standard)
+@weekly	(non-standard)
+@daily	(non-standard)
+@hourly	(non-standard)
+@reboot	(non-standard)
+
+例子：
+```
+# This will execute the Full backup shell script (full-backup) on 10th June 08:30 AM.
+30 08 10 06 * /home/maverick/full-backup
+
+# 定时每天2:00删除Ix*.log文件。
+0 2 * * * find /home/liwei.dai/tests/ -type f -name 'Ix*.log' -delete
+
+```
+
+```
+crontab -l
+```
+查看目前添加的任务列表。
