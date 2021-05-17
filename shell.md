@@ -71,6 +71,11 @@ grep -E 'pattern1|pattern2' file 这是Entended
 ```
 grep -riL "PASSED" .
 ```
+去掉文件中的注释行和空行，打印出来
+```
+grep -E -v "^#|^$" file
+```
+其中`-E`是使用regexes, `-v`是获取相反的matches。
 
 # How to save terminal output to a file?
 ---
