@@ -64,6 +64,8 @@ $ !w:3 #(以w开头的最近一条命令的第3个单词（从0算）
 ```
 $ ^<string1>^<string2>^ （替换第一个）
 $ ^<string1>^<string2>^:& (替换所有出现的string1)
+$ ^<string1>^<string2>^:G
+$ !!:gs/string1/string2
 ```
 
 # Reference a Word of the Current Command and Reuse it
