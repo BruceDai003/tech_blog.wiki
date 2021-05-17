@@ -122,3 +122,10 @@ However, I always found that cumbersome. That's why I map `<F3>` such that it ca
 ```
 set pastetoggle=<F3>
 ```
+
+# Vim远程编辑文件
+```
+vim scp://remote-host//path/to/file
+vim scp://remote-user@remote-host//path/to/file
+```
+这样省的自己去做来回的拷贝操作。
