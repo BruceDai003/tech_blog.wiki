@@ -351,6 +351,7 @@ crontab -e
 MIN HOUR DOM MON DOW CMD
 ```
 其中：
+```
 Field    Description    Allowed Value
 MIN      Minute field    0 to 59
 HOUR     Hour field      0 to 23
@@ -370,7 +371,7 @@ CMD      Command         Any command to be executed.
 @daily	(non-standard)
 @hourly	(non-standard)
 @reboot	(non-standard)
-
+```
 例子：
 ```
 # This will execute the Full backup shell script (full-backup) on 10th June 08:30 AM.
