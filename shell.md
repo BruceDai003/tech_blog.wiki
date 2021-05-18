@@ -415,3 +415,10 @@ CMD      Command         Any command to be executed.
 crontab -l
 ```
 查看目前添加的任务列表。
+
+# ps
+
+搜索一个进程并直接结束该进程：
+```
+ps -ef | grep print_cuda.py | grep -v grep | awk '{print $2}' | xargs kill -9
+```
