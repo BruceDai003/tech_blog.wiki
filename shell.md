@@ -422,3 +422,14 @@ crontab -l
 ```
 ps -ef | grep print_cuda.py | grep -v grep | awk '{print $2}' | xargs kill -9
 ```
+
+# execute multiple commands
+```
+A; B    # Run A and then B, regardless of success of A
+A && B  # Run B if and only if A succeeded
+A || B  # Run B if and only if A failed
+A &     # Run A in background.
+
+combinations:
+(A && B) & # Run a in background, followed by b in background only if a worked
+```
