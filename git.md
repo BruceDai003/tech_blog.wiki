@@ -9,3 +9,18 @@
 ```
 git format-patch -k 05787e5c2e^..5952ff44d1 --stdout > amp.patch
 ```
+
+# track a remote branch
+---
+1. 已有的remote branch，创建一个本地分支来跟踪
+```
+git checkout --track origin/dev
+```
+2. 有了本地的branch，发布到一个新的remote branch
+```
+git push -u origin dev
+```
+3. 之后才发现，没有设定对应的remote branch，也可以添加
+```
+git branch -u origin/dev
+```
