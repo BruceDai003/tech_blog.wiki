@@ -5,6 +5,7 @@
 # format-patch
 ---
 将多个commit合并成一个patch打包出来，需要加上--stdout
+另外，注意范围的第一个commit是不被包含在内的，所以这里使用了`^`取前一个。
 ```
-git format-patch -k 863f0c3ade3..5952ff44d1 --stdout > amp.patch
+git format-patch -k 05787e5c2e^..5952ff44d1 --stdout > amp.patch
 ```
