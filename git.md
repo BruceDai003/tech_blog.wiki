@@ -24,3 +24,29 @@ git push -u origin dev
 ```
 git branch -u origin/dev
 ```
+
+# cherry-pick
+用法很简单，但是一般什么时候用呢？
+1. 团队合作：比如后端和前端都需要用到一个数据结构。前端看到后端在某个分支的commit创建了该数据结构，可以直接cherry-pick过来，继续在自己的分支工作。
+2. 热修复：当前工作分支正在开发一个新的功能，但是发现了之前的一个bug，提交了commit。那么也可以把该commit给cherry-pick到master。
+3. 撤销修改或者恢复丢失的commit:比如某些branch已经过时了，或者PR没有被合并到master。但是其中有用的commit仍然可以被cherry-pick到主分支。
+
+How to use?
+比如分支长这样：
+a - b - c - d   Main
+         \
+           e - f - g Feature
+现在要把Feature分支的f这个commit给合并到Main。
+```
+git checkout main
+git cherry-pick f
+```
+就变成这样了：
+    a - b - c - d - f   Main
+         \
+           e - f - g Feature
+
+一些其他可选项：
+`-edit`: 会提示输入commit message，然后才apply。
+
+`--no-commit`: 不用直接生成一个commit，而是将picked commit加入到working directory里。
