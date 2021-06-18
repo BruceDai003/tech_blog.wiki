@@ -50,3 +50,8 @@ git cherry-pick f
 `-edit`: 会提示输入commit message，然后才apply。
 
 `--no-commit`: 不用直接生成一个commit，而是将picked commit加入到working directory里。
+
+# Delete branches
+---
+只保留master
+git branch | grep -v "master" | xargs git branch -D 
