@@ -1,0 +1,45 @@
+# Call a func in a module from its string name
+[stackoverflow question](https://stackoverflow.com/questions/3061/calling-a-function-of-a-module-by-using-its-name-a-string)
+1. 一种方式是使用getattr，或者globals()字典：
+比如，foo模块下的bar方法的调用：
+```
+import foo
+result = getattr(foo, 'bar')()
+```
+如果已经在foo模块下：
+```
+methodToCall = globals()['bar']
+```
+
+2. 使用`eval`方法, **比较而言getattr() is elegant (and about 7x faster) method**：
+```
+# import module, call module function, pass parameters and print retured value with eval():
+import random
+bar = 'random.randint'
+randint = eval(bar)(0,100)
+print(randint) # will print random int from <0;100)
+
+# also class method returning (or not) value(s) can be used with eval: 
+class Say:
+    def say(something='nothing'):
+        return something
+
+bar = 'Say.say'
+print(eval(bar)('nice to meet you too')) # will print 'nice to meet you' 
+```
+如果上面调用的模块或类不存在，会抛出`NameError`的异常。如果函数不存在，或抛出`AttributeError`的异常。这样可以用来处理异常/错误：
+```
+# try/except block can be used to catch both errors
+try:
+    eval('Say.talk')() # raises AttributeError because function does not exist
+    eval('Says.say')() # raises NameError because the class does not exist
+    # or the same with getattr:
+    getattr(Say, 'talk')() # raises AttributeError
+    getattr(Says, 'say')() # raises NameError
+except AttributeError:
+    # do domething or just...
+    print('Function does not exist')
+except NameError:
+    # do domething or just...
+    print('Module does not exist')
+```
