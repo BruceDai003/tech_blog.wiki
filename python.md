@@ -10,7 +10,12 @@ result = getattr(foo, 'bar')()
 ```
 methodToCall = globals()['bar']
 ```
-
+如果进一步的，包括模块名字也是一个string，需要动态获取：
+```
+module = __import__('foo')
+func = getattr(module, 'bar')
+func()
+```
 2. 使用`eval`方法, **比较而言getattr() is elegant (and about 7x faster) method**：
 ```
 # import module, call module function, pass parameters and print retured value with eval():
