@@ -1,5 +1,16 @@
 关于CMake的学习笔记，目前主要学习来源是这个[github的项目](https://github.com/ttroy50/cmake-examples/)
 
+# [Install cmake](https://graspingtech.com/upgrade-cmake/)
+```
+sudo apt install build-essential libssl-dev
+wget https://github.com/Kitware/CMake/releases/download/v3.20.2/cmake-3.20.2.tar.gz
+tar -zxvf cmake-3.20.2.tar.gz
+cd cmake-3.20.2
+./bootstrap
+make 
+sudo make install 
+```
+
 # Basic command list:
 ---
 * [cmake_minimum_required(VERSION 3.5)](https://cmake.org/cmake/help/v3.18/command/cmake_minimum_required.html?highlight=cmake_minimum_required) | 最低版本，其实也可以设置最高版本。
