@@ -48,3 +48,6 @@ except NameError:
     # do domething or just...
     print('Module does not exist')
 ```
+# Get colored output on terminal
+[参见](https://stackoverflow.com/questions/287871/how-to-print-colored-text-to-the-terminal)
+我使用了其中一个comment提到的sty模块，可以方便的打印，不过怎样打印的比较美观，这是另一个问题了。:(
