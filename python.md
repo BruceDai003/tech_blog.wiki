@@ -51,3 +51,18 @@ except NameError:
 # Get colored output on terminal
 [参见](https://stackoverflow.com/questions/287871/how-to-print-colored-text-to-the-terminal)
 我使用了其中一个comment提到的sty模块，可以方便的打印，不过怎样打印的比较美观，这是另一个问题了。:(
+
+# pytest
+使用比较简单，常用的flag比如
+```
+-v: verbose
+-k: 过滤,根据要测试的名称的substring来match。可以结合not, and, or。比如 -k "not CPU and not Complex"
+--junitxml="bi_autograd_cuda.xml": 输出到xml文件。
+--collect-only [-q(q)]: 不实际跑测试，只收集test case名称。-q, -qq可以得到更简洁的输出。
+-m: 指定marker
+
+例子:
+pytest test_autograd.py -v --collect-only -qq 2>&1 | tee "nv_collect2.log" 
+
+pytest -v test_autograd.py::TestAutogradDeviceTypeCUDA::test_LSTM_grad_and_gradgrad_cuda --junitxml="bi_autograd_cuda_lstm.xml"
+```
