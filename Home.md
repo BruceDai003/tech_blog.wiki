@@ -3,7 +3,8 @@
 ***
 
 * C++ 模板 | 容器 | 算法 | [定义和声明](https://github.com/BruceDai003/tech_blog/wiki/Cpp#%E5%AE%9A%E4%B9%89%E5%92%8C%E5%A3%B0%E6%98%8E) | [Const](https://github.com/BruceDai003/tech_blog/wiki/Cpp-%7C-Const) | [template](https://github.com/BruceDai003/tech_blog/wiki/Cpp-%7C-template) | [宏](https://github.com/BruceDai003/tech_blog/wiki/Cpp-%7C-Macros)
-* Python
+* [Python](https://github.com/BruceDai003/tech_blog/wiki/python)|
+[根据字符串来调用函数](https://github.com/BruceDai003/tech_blog/wiki/python#call-a-func-in-a-module-from-its-string-name)|[终端输出带颜色](https://github.com/BruceDai003/tech_blog/wiki/python#get-colored-output-on-terminal)|[pytest](https://github.com/BruceDai003/tech_blog/wiki/python#pytest)
 
 # 1 OS
 
