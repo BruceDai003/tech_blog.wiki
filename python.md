@@ -66,3 +66,12 @@ pytest test_autograd.py -v --collect-only -qq 2>&1 | tee "nv_collect2.log"
 
 pytest -v test_autograd.py::TestAutogradDeviceTypeCUDA::test_LSTM_grad_and_gradgrad_cuda --junitxml="bi_autograd_cuda_lstm.xml"
 ```
+
+pytest可以从node ids来筛选测试项。如果已经在一个文本文件里有逐行的node ids，要从文本读取，然后pytest测试，可以使用如下命令：
+```
+pytest `cat foo.txt | tr '\n' ' '`
+```
+相当于如下测试（例子）：
+```
+pytest tests_directory/foo.py::test_001 tests_directory/bar.py::test_some_other_test
+```
