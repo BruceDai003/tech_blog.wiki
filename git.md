@@ -55,3 +55,16 @@ git cherry-pick f
 ---
 只保留master
 git branch | grep -v "master" | xargs git branch -D 
+
+# git push says Everything-up-to-date
+其实是因为你本地有一个分支（不是当前的分支）和你要push的远端分支是对应的（比如同名或--set-upstream过）。此时会去尝试将那个同名分支给push上去。
+比如，我在liwei.dai/v1.8_bi，PR给prove之后，想要push到v1.8_bi去。
+另外，我可能此时v1.8_bi这个主分支已经有新的commit合并进去了，我要先pull一下，要想没有merge的commit，需要用如下命令：
+```
+git pull --rebase origin v1.8_bi
+```
+之后需要执行如下的push:
+```
+git push origin liwei.dai/v1.8_bi:v1.8_bi
+```
+
