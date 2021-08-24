@@ -433,3 +433,12 @@ A &     # Run A in background.
 combinations:
 (A && B) & # Run a in background, followed by b in background only if a worked
 ```
+
+# comm
+比较两个已排序的文件，默认输出3栏，| unique to A | unique to B | In both |
+可以使用-1, -2, -3以及组合来取消输出某一/几栏。
+比如：
+```
+# 只输出a.txt中独有的
+comm -23 <(sort a.txt) <(sort b.txt)
+```
