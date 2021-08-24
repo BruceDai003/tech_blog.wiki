@@ -68,3 +68,14 @@ git pull --rebase origin v1.8_bi
 git push origin liwei.dai/v1.8_bi:v1.8_bi
 ```
 
+# 更新子模块到最新
+```
+# First time checkout a repo:
+git submodule update --init --recursive
+
+
+git submodule update --recursive --remote
+git submodule update --recursive
+git pull --recurse-submodules
+```
+参考[stackoverflow](https://stackoverflow.com/questions/1030169/easy-way-to-pull-latest-of-all-git-submodules)
