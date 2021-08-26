@@ -79,3 +79,15 @@ git submodule update --recursive
 git pull --recurse-submodules
 ```
 参考[stackoverflow](https://stackoverflow.com/questions/1030169/easy-way-to-pull-latest-of-all-git-submodules)
+
+# 查看git alias列表
+```
+$ git config --list | grep alias
+$ git config --get-regexp alias
+```
+以上两个命令都可以，我本地设置了2个查看log的命令的alis:
+```
+liwei.dai@framework-01:~/tests/sw_home/ixdnn$ git config --get-regexp alias
+alias.lg log --oneline --all --graph
+alias.hist log --pretty=format:'%h %ad | %s%d [%an]' --graph --date=short
+```
