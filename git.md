@@ -91,3 +91,9 @@ liwei.dai@framework-01:~/tests/sw_home/ixdnn$ git config --get-regexp alias
 alias.lg log --oneline --all --graph
 alias.hist log --pretty=format:'%h %ad | %s%d [%an]' --graph --date=short
 ```
+
+# git diff出现^M
+是换行符不一样导致的，需要如下设置：
+```
+git config  core.whitespace cr-at-eol
+```
