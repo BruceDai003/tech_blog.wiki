@@ -442,3 +442,67 @@ combinations:
 # 只输出a.txt中独有的
 comm -23 <(sort a.txt) <(sort b.txt)
 ```
+
+# tr
+tr stands for translate, it's a command line utility for translating or deleting characters. It supports a range of transformations including uppercase to lowercase, squeezing repeating characters, deleting specific characters and basic find and replace. It can be used with UNIX pipes to support more complex translation.
+Syntax:
+```
+$ tr [OPTION] SET1 [SET2]
+```
+
+Options
+-c : complements the set of characters in string.i.e., operations apply to characters not in the given set
+-d : delete characters in the first set from the output.
+-s : replaces repeated characters listed in the set1 with single occurrence
+-t : truncates set1
+
+Examples:
+```
+# 1. Lowercase to uppercase
+$ cat greekfile | tr "[a-z]" "[A-Z]"
+$ cat greekfile | tr [:lower:] [:upper:]
+
+# 2. white-space to tabs
+$ echo "Welcome To GeeksforGeeks" | tr [:space:] '\t'
+
+# 3. Translate braces into parenthesis
+$ cat greekfile | tr '{}' '()' > newfile.txt
+
+# 4. Squeeze repetition of characters using -s
+$ echo "Welcome      To    GeeksforGeeks" | tr -s [:space:]
+
+# 5. Delete specified chars using -d
+$ echo "Welcome To GeeksforGeeks" | tr -d 'G'
+
+# 6. Remove all digits
+$ echo "My ID is ALL989" | tr -d [:digit:]
+
+# 7. Complement the sets using -c option
+$ echo "My ID is ALL989" | tr -cd [:digit:]
+```
+一些其他的选项：
+  \NNN            character with octal value NNN (1 to 3 octal digits)
+  \\              backslash
+  \a              audible BEL
+  \b              backspace
+  \f              form feed
+  \n              new line
+  \r              return
+  \t              horizontal tab
+  \v              vertical tab
+  CHAR1-CHAR2     all characters from CHAR1 to CHAR2 in ascending order
+  [CHAR*]         in SET2, copies of CHAR until length of SET1
+  [CHAR*REPEAT]   REPEAT copies of CHAR, REPEAT octal if starting with 0
+  [:alnum:]       all letters and digits
+  [:alpha:]       all letters
+  [:blank:]       all horizontal whitespace
+  [:cntrl:]       all control characters
+  [:digit:]       all digits
+  [:graph:]       all printable characters, not including space
+  [:lower:]       all lower case letters
+  [:print:]       all printable characters, including space
+  [:punct:]       all punctuation characters
+  [:space:]       all horizontal or vertical whitespace
+  [:upper:]       all upper case letters
+  [:xdigit:]      all hexadecimal digits
+  [=CHAR=]        all characters which are equivalent to CHAR
