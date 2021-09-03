@@ -481,6 +481,7 @@ $ echo "My ID is ALL989" | tr -d [:digit:]
 $ echo "My ID is ALL989" | tr -cd [:digit:]
 ```
 一些其他的选项：
+```
   \NNN            character with octal value NNN (1 to 3 octal digits)
   \\              backslash
   \a              audible BEL
@@ -506,3 +507,4 @@ $ echo "My ID is ALL989" | tr -cd [:digit:]
   [:upper:]       all upper case letters
   [:xdigit:]      all hexadecimal digits
   [=CHAR=]        all characters which are equivalent to CHAR
+```
