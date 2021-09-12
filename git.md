@@ -97,3 +97,16 @@ alias.hist log --pretty=format:'%h %ad | %s%d [%an]' --graph --date=short
 ```
 git config  core.whitespace cr-at-eol
 ```
+
+# git clone a specific tag
+```
+git clone --depth 1 --branch <tag_name> <repo_url>
+
+e.g.
+git clone --depth 1 --branch 0.37.2 https://github.com/apache/incubator-superset.git
+```
+注：
+```
+--depth 1: 如果只需要那一个tag的那一个commit位置的branch，而不需要其他所有历史直到那一个commit的所有branch。（省的pull一堆其他branch）
+--single-branch: 会下载这一个branch的历史。
+```
