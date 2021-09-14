@@ -75,3 +75,13 @@ pytest `cat foo.txt | tr '\n' ' '`
 ```
 pytest tests_directory/foo.py::test_001 tests_directory/bar.py::test_some_other_test
 ```
+
+# pip install fails (SSL certificate error)
+问题描述：
+`pip install pytest`
+结果：
+pip install fails with "connection error: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed (_ssl.c:598)"
+
+```
+pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org pip setuptools
+```
