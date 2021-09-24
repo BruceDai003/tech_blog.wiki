@@ -85,5 +85,7 @@ export UMD_ENABLEPROFILE=1
 ```
 CUDNN_LOGINFO_DBG=1 CUDNN_LOGDEST_DBG=stdout python test_Conv2d.py
 CUDNN_LOGINFO_DBG=1 CUDNN_LOGDEST_DBG=conv2d.log python test_Conv2d.py
+CUDNN_LOGINFO_DBG=1 CUDNN_LOGDEST_DBG=conv2d_%Y_%m_%d_%H_%M_%S_%i.txt python test_Conv2d.py
+其中%i会替换为相应的进程号，这样如果有多个进程，可以分别写到不同的文件中，比如DDP的时候就比较方便一些。
 ```
 可以看到传参等。
