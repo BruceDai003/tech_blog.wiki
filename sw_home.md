@@ -89,3 +89,4 @@ CUDNN_LOGINFO_DBG=1 CUDNN_LOGDEST_DBG=conv2d_%Y_%m_%d_%H_%M_%S_%i.txt python tes
 其中%i会替换为相应的进程号，这样如果有多个进程，可以分别写到不同的文件中，比如DDP的时候就比较方便一些。
 ```
 可以看到传参等。
+这里有一个parse cudnn的API logging文件的脚本：https://gist.github.com/ppwwyyxx/b28c0dc3062fdae5f0a47801afae35ba
