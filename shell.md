@@ -114,7 +114,7 @@ ls *.sh | grep -v -e 'level*' -e 'ci*'
 # 如果用-F，是matches by literal strings( instead of regex)
 
 # 也可以放到一起，注意要escape the pipe
-ls *.sh | grep -v -e 'level*\|ci*'
+ls *.sh | grep -v 'level*\|ci*'
 ```
 
 # How to save terminal output to a file?
