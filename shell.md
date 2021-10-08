@@ -106,6 +106,17 @@ grep -E -v "^#|^$" file
 ```
 其中`-E`是使用regexes, `-v`是获取相反的matches。
 
+使用grep过滤包含以level开头或者ci开头的shell文件
+```
+ls *.sh | grep -v -e 'level*' -e 'ci*'
+# -v 是inverts the match
+# -e 是allows for multiple search patterns
+# 如果用-F，是matches by literal strings( instead of regex)
+
+# 也可以放到一起，注意要escape the pipe
+ls *.sh | grep -v -e 'level*\|ci*'
+```
+
 # How to save terminal output to a file?
 ---
 ```
