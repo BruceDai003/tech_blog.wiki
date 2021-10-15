@@ -23,3 +23,20 @@
 4.4 `{}`对条件分组，比如`{**/*.html, **/*.txt}`来match所有的HTML或者text文件
 4.5 `[]`声明一个范围的字符用来match。比如`example.[0-9]`用来match example.0, example.1。
 注意，还有一个Use Exclude Settings and Ignore Files的按钮，在files to exclude选项旁边。如果设置了，会把.gitignore里的文件给exclude掉。
+
+# 修改VSCode打开的shell脚本的EOLs
+
+因为我本地是windows操作系统，用VSCode打开的仓库的文件（远程容器中的也可以），默认都是变成了CRLF格式的，然后我要在服务器上运行这些shell脚本，比如`bash run_finetune.sh`的时候，又不能是CRLF格式的，因为远程的服务器上是linux操作系统，支持的换行格式是LF格式的，这样运行会报错。所以，我需要打开的时候是LF格式的才行。
+目前，我是每次都要手动修改文件格式，很麻烦。
+如何设置？
+方法1：
+```
+# 通过git命令全部设置
+git config core.autocrlf false
+git rm --cached -r .
+git reset --hard
+```
+相当于设置不使用CRLF格式后，再清空，重新拉一次，就是LF格式的了。
+
+方法2：
+VSCode里有相应的设置：File -> Preferences -> Settings -> (User / Remote) -> Text Editor -> Files -> Eol，换成\n格式的即可。
