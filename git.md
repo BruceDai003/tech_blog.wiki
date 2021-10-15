@@ -110,3 +110,14 @@ git clone --depth 1 --branch 0.37.2 https://github.com/apache/incubator-superset
 --depth 1: 如果只需要那一个tag的那一个commit位置的branch，而不需要其他所有历史直到那一个commit的所有branch。（省的pull一堆其他branch）
 --single-branch: 会下载这一个branch的历史。
 ```
+
+# git status不看untracked files
+```
+git status -uno
+等价于
+git status --untracked-files=no
+```
+另外，也可以使用`config`来设置：
+```
+git config status.showuntrackedfiles no
+```
