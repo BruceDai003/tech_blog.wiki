@@ -38,5 +38,11 @@ git reset --hard
 ```
 相当于设置不使用CRLF格式后，再清空，重新拉一次，就是LF格式的了。
 
+注意：以上方法不要在global进行设置
+```
+git config --global -f
+```
+可以查看当前全局设置，因为全局设置以后，可能会在下载一些仓库后自动crlf等有问题。比如我build ixdriver时就导致生成的autogen文件夹变成了'autogen$\r`文件夹名。删掉全局配置，然后重新拉取仓库，build后可以。
+
 方法2：
 VSCode里有相应的设置：File -> Preferences -> Settings -> (User / Remote) -> Text Editor -> Files -> Eol，换成\n格式的即可。
