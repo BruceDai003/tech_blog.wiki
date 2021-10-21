@@ -77,6 +77,11 @@ sort to sort the list of foldernames
 uniq -c to return the number of times each foldername has been counted
 ```
 
+另外，查找一个变量中是否包含某一个文件的操作可以如下：
+```
+find ${PATH//:/\/ } -name 'file'
+```
+
 # Grep
 
 ***
@@ -518,4 +523,15 @@ $ echo "My ID is ALL989" | tr -cd [:digit:]
   [:upper:]       all upper case letters
   [:xdigit:]      all hexadecimal digits
   [=CHAR=]        all characters which are equivalent to CHAR
+```
+
+$ IFS
+IFS是Internal Field Separator的意思。
+比如你要打印$PATH里面的每一个路径可以如下操作：
+```
+( IFS=:
+  for p in $MANPATH; do
+      echo "$p"
+  done
+)
 ```
