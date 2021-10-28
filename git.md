@@ -121,3 +121,15 @@ git status --untracked-files=no
 ```
 git config status.showuntrackedfiles no
 ```
+# server certificate verification failed SOLUTION
+```
+$ git push -u origin master
+fatal: unable to access 'https://my.git.com:port/user_name/project.git/':
+server certificate verification failed. CAfile: /etc/ssl/certs/ca-certificates.crt CRLfile: none
+```
+解决方法参考链接：https://cynthiachuang.github.io/Git-Https-Server-Certificate-Verification-Failed-Solution/
+简单粗暴的设置：
+```
+git config --global http.sslVerify false
+```
+让git永久略过SSL凭证检查。
