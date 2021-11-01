@@ -525,7 +525,7 @@ $ echo "My ID is ALL989" | tr -cd [:digit:]
   [=CHAR=]        all characters which are equivalent to CHAR
 ```
 
-$ IFS
+# IFS
 IFS是Internal Field Separator的意思。
 比如你要打印$PATH里面的每一个路径可以如下操作：
 ```
@@ -534,4 +534,33 @@ IFS是Internal Field Separator的意思。
       echo "$p"
   done
 )
+```
+
+# fuser
+可以查看占用device的进程，比如：
+```
+sudo fuser -v /dev/aip_bi*
+```
+
+# pushd, popd, dirs
+之前我都是用`cd -`来切换到之前的目录，实际上`cd -`中的`-`就相当于变量`$OLDPWD`。
+`pushd`和`popd`都是对一个目录栈进行操作，而`dirs`是显示目录栈的内容。而目录栈就是一个保存目录的栈结构，该栈的栈顶永远都存放当前目录。
+
+1. dirs
+```
+dirs -v # 每行显示一条记录，同时显示index
+dirs -c # 清空目录栈
+```
+2. pushd
+每次执行完pushd命令后，默认都会执行一个dirs命令来显示目录栈的内容。主要用法：
+```
+pushd $some_dir # 切到该目录，变成栈顶
+pushd # 不加参数，交换栈顶2个位置。相当于cd -
+pushd +n # 切换到目录栈中+n的位置，并将该目录以栈循环的方式推到栈顶。
+```
+3. popd
+类似pushd，只不过是出栈操作。
+```
+popd
+popd +n
 ```
