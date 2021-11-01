@@ -85,3 +85,6 @@ pip install fails with "connection error: [SSL: CERTIFICATE_VERIFY_FAILED] certi
 ```
 pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org pip setuptools
 ```
+
+# tensorflow distributed training设置
+参考https://github.com/tensorflow/tensorflow/issues/21470#issuecomment-422506263，如果NCCL不支持，可以换成别的方式。
