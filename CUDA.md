@@ -1,0 +1,2 @@
+# debug and profiling
+一个可以学习的NV的github仓库：https://github.com/NVIDIA/nsight-training，从https://developer.nvidia.com/blog/analysis-driven-optimization-preparing-for-analysis-with-nvidia-nsight-compute-part-1/ follow过来的。https://stackoverflow.com/users/1695960/robert-crovella?tab=answers&sort=newest
