@@ -564,3 +564,41 @@ pushd +n # 切换到目录栈中+n的位置，并将该目录以栈循环的方�
 popd
 popd +n
 ```
+# Extract sub-string
+可以使用[Parameter Expansion](https://www.gnu.org/software/bash/manual/html_node/Shell-Parameter-Expansion.html)来完成。
+比如：
+```
+a="someletters_12345_moreleters.ext"
+b=${a:12:5}
+```
+这里12是offset(zero-based), 5是length。
+如果想要提取其中的数字12345,可以：
+```
+tmp=${a#*_} # Remove prefix ending in "_"
+b=${tmp%_*} # Remove suffix starting with "_"
+```
+其实也可以用这个`cut`来完成：
+```
+echo 'someletters_12345_moreleters.ext' | cut -d'_' -f 2
+```
+更一般性的：
+```
+INPUT='someletters_12345_moreleters.ext'
+SUBSTRING=$(echo $INPUT| cut -d'_' -f 2)
+echo $SUBSTRING
+```
+
+# 添加环境变量
+比如我要对PATH添加一个路径，但是可能PATH这个路径本身都是不存在的。所以，不要使用如下方式：
+```
+PATH=$PATH:~/opt/bin
+或者
+PATH=~/opt/bin:$PATH
+```
+请使用：
+```
+PATH="${PATH:+${PATH}:}~/opt/bin" # appending
+或者
+PATH="~/opt/bin${PATH:+:${PATH}}" # prepending
+```
+因为这样不会在PATH变量本身是empty的情况下添加奇怪的`:`符号。
