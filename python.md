@@ -118,3 +118,53 @@ df3.plot(ax=ax3)
 
 ....
 ```
+```
+# data:
+data = [
+{'global_steps': 91, 'eval_loss': 4.181708812713623, 'eval_mlm_accuracy': 0.3674417734146118},
+{'global_steps': 181, 'eval_loss': 4.179933547973633, 'eval_mlm_accuracy': 0.3685380220413208},
+{'global_steps': 271, 'eval_loss': 4.166725158691406, 'eval_mlm_accuracy': 0.36839404702186584},
+{'global_steps': 361, 'eval_loss': 4.166401386260986, 'eval_mlm_accuracy': 0.36823609471321106},
+{'global_steps': 451, 'eval_loss': 4.1480560302734375, 'eval_mlm_accuracy': 0.3693369925022125},
+{'global_steps': 541, 'eval_loss': 4.109150409698486, 'eval_mlm_accuracy': 0.37432587146759033},
+{'global_steps': 632, 'eval_loss': 4.054654121398926, 'eval_mlm_accuracy': 0.3796979784965515},
+{'global_steps': 722, 'eval_loss': 3.99365496635437, 'eval_mlm_accuracy': 0.387213796377182},
+{'global_steps': 812, 'eval_loss': 3.932833194732666, 'eval_mlm_accuracy': 0.39437195658683777},
+{'global_steps': 902, 'eval_loss': 3.8908047676086426, 'eval_mlm_accuracy': 0.39853864908218384},
+{'global_steps': 992, 'eval_loss': 3.8775687217712402, 'eval_mlm_accuracy': 0.40169036388397217},
+{'global_steps': 1082, 'eval_loss': 3.7835781574249268, 'eval_mlm_accuracy': 0.41109442710876465},
+{'global_steps': 1172, 'eval_loss': 3.639535903930664, 'eval_mlm_accuracy': 0.4269668757915497},
+{'global_steps': 1263, 'eval_loss': 3.5030415058135986, 'eval_mlm_accuracy': 0.4417802095413208},
+{'global_steps': 1353, 'eval_loss': 3.353104591369629, 'eval_mlm_accuracy': 0.45965468883514404},
+{'global_steps': 1443, 'eval_loss': 3.2588915824890137, 'eval_mlm_accuracy': 0.46994131803512573},
+{'global_steps': 1533, 'eval_loss': 3.144354820251465, 'eval_mlm_accuracy': 0.4840346574783325},
+{'global_steps': 1623, 'eval_loss': 2.919755697250366, 'eval_mlm_accuracy': 0.509578287601471},
+{'global_steps': 1713, 'eval_loss': 2.562014102935791, 'eval_mlm_accuracy': 0.5516213774681091},
+{'global_steps': 1803, 'eval_loss': 2.2375426292419434, 'eval_mlm_accuracy': 0.5921525359153748},
+{'global_steps': 1894, 'eval_loss': 1.9180186986923218, 'eval_mlm_accuracy': 0.6326696872711182},
+{'global_steps': 1984, 'eval_loss': 1.6558150053024292, 'eval_mlm_accuracy': 0.6679285764694214},
+{'global_steps': 2074, 'eval_loss': 1.5390676259994507, 'eval_mlm_accuracy': 0.6835780739784241},
+{'global_steps': 2164, 'eval_loss': 1.4968507289886475, 'eval_mlm_accuracy': 0.6901299953460693},
+{'global_steps': 2254, 'eval_loss': 1.4824936389923096, 'eval_mlm_accuracy': 0.6923852562904358},
+{'global_steps': 2344, 'eval_loss': 1.4742313623428345, 'eval_mlm_accuracy': 0.6935535073280334},
+{'global_steps': 2434, 'eval_loss': 1.4675045013427734, 'eval_mlm_accuracy': 0.6945661306381226},
+{'global_steps': 2525, 'eval_loss': 1.456654667854309, 'eval_mlm_accuracy': 0.6959898471832275},
+{'global_steps': 2615, 'eval_loss': 1.4588159322738647, 'eval_mlm_accuracy': 0.6956321597099304}
+]
+x = pd.DataFrame(data)
+
+fig, ax1 = plt.subplots(figsize=(10,6))
+color = 'tab:green'
+ax1.set_title('Average Percipitation Percentage by Month', fontsize=16)
+ax1.set_xlabel('Month', fontsize=16)
+ax1.set_ylabel('Avg Temp', fontsize=16, color=color)
+ax1 = sns.lineplot(x='global_steps', y='eval_loss', data = x, palette='summer')
+ax1.tick_params(axis='y')
+ax2 = ax1.twinx()
+color = 'tab:red'
+ax2.set_ylabel('Avg Percipitation %', fontsize=16, color=color)
+ax2 = sns.lineplot(x='global_steps', y='eval_mlm_accuracy', data = x, sort=False, color=color)
+ax2.tick_params(axis='y', color=color)
+plt.show()
+```
+结果：
