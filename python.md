@@ -88,3 +88,33 @@ pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org pip se
 
 # tensorflow distributed training设置
 参考https://github.com/tensorflow/tensorflow/issues/21470#issuecomment-422506263，如果NCCL不支持，可以换成别的方式。
+
+# 画图，同一个xaxis，两个yaxis
+```
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.DataFrame({"date": ["2018-01-01", "2018-01-02", "2018-01-03", "2018-01-04"],
+                   "column1": [555,525,532,585], 
+                   "column2": [50,48,49,51]})
+
+ax = df.plot(x="date", y="column1", legend=False)
+ax2 = ax.twinx()
+df.plot(x="date", y="column2", ax=ax2, legend=False, color="r")
+ax.figure.legend()
+plt.show()
+```
+
+```
+ax1 = df1.plot()
+
+ax2 = ax1.twinx()
+ax2.spines['right'].set_position(('axes', 1.0))
+df2.plot(ax=ax2)
+
+ax3 = ax1.twinx()
+ax3.spines['right'].set_position(('axes', 1.1))
+df3.plot(ax=ax3)
+
+....
+```
