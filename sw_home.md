@@ -90,3 +90,9 @@ CUDNN_LOGINFO_DBG=1 CUDNN_LOGDEST_DBG=conv2d_%Y_%m_%d_%H_%M_%S_%i.txt python tes
 ```
 可以看到传参等。
 这里有一个parse cudnn的API logging文件的脚本：https://gist.github.com/ppwwyyxx/b28c0dc3062fdae5f0a47801afae35ba
+
+
+# 在包含bic的镜像里编译dnn的步骤
+```
+ make install-bic install-sdk_bic build-dnn install-dnn install-ilcc install-sdk
+```
