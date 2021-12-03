@@ -602,3 +602,10 @@ PATH="${PATH:+${PATH}:}~/opt/bin" # appending
 PATH="~/opt/bin${PATH:+:${PATH}}" # prepending
 ```
 因为这样不会在PATH变量本身是empty的情况下添加奇怪的`:`符号。
+
+
+# sudo 找不到cmake
+在centos环境下，编译软件的时候，用cmake可以找到，sudo cmake提示找不到：
+```
+source /opt/rh/devtoolset-9/enable
+```
