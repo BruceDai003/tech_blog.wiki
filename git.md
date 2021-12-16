@@ -133,3 +133,24 @@ server certificate verification failed. CAfile: /etc/ssl/certs/ca-certificates.c
 git config --global http.sslVerify false
 ```
 让git永久略过SSL凭证检查。
+
+# centos更新git
+centos里的git好像是1.8版本的，太旧了。
+```
+# retrieve and check CENTOS_MAIN_VERSION (6 or 7):
+CENTOS_MAIN_VERSION=$(cat /etc/centos-release | awk -F 'release[ ]*' '{print $2}' | awk -F '.' '{print $1}')
+echo $CENTOS_MAIN_VERSION
+# output should be "6" or "7"
+
+# Install IUS Repo and Epel-Release:
+yum install -y https://repo.ius.io/ius-release-el${CENTOS_MAIN_VERSION}.rpm
+yum install -y epel-release 
+
+# re-install git:
+yum erase -y git*
+yum install -y git-core
+
+# check version:
+git --version
+# output: git version 2.24.3
+```
