@@ -1,14 +1,4 @@
-# ixdnn替换cudnn
----
-只需要修改一下链接库文件即可，但是libixdnn.so是用clang-8在NV环境下编译的ixdnn，不能用在min镜像编译的ixdnn
-```
-cd /usr/lib/x86_64-linux-gnu/
-sudo mv libcudnn.so.7.2.1 libcudnn.so.7.2.1.bak
-sudo cp ~/libixdnn.so ./
-sudo ln -sf libixdnn.so libcudnn.so.7
-```
-
-# 如何在NV环境下编译ixdnn?
+# 如何在NV环境下编译dnn?
 ---
 1. 进入NV容器和环境
 2. 安装clang-8, `sudo apt install clang-8`, 安装完了输入clang-8试试看是否安装成功了。
@@ -16,7 +6,7 @@ sudo ln -sf libixdnn.so libcudnn.so.7
 注意这个脚本是安装cmake，如果只是下载了一个源码文件，还需要再去安装。另外，这个脚本文件是在`wget http://10.201.40.22/files/sw_home/cmake-3.18.4-Linux-x86_64.sh`下载的。
 安装完，输入cmake试试看是否安装成功了。
 另外在安装过程中，会又关于路径的询问，选择n
-4. 进入ixdnn，到相应的分支，更新到最新的commit。可能需要先`git reset --hard #prev_commit_id`
+4. 进入dnn，到相应的分支，更新到最新的commit。可能需要先`git reset --hard #prev_commit_id`
 5. `mkdir build_nv; cd build_nv;`然后`cat ../README.md`查看ixdnn的安装帮助，执行`cmake -DCONVPREFIX=ON ..`即可安装
 注：可能会提示找不到clang-7和clang++-7，设置一下软连接即可：
 ```
@@ -24,7 +14,7 @@ sudo ln -sf clang-8 /usr/bin/clang-7
 sudo ln -sf clang++-8 /usr/bin/clang++-7
 ```
 最后在make的时候加上使用10个CPU核的参数：make -j10
-然后ll可以看到libixdnn.so已经安装成功了。
+然后ll可以看到lib*dnn.so已经安装成功了。
 
 
 # 如何在编译NV底下的tf?
@@ -73,13 +63,7 @@ cc_toolchain_config(
 cmake  -DCUDA_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ .. && make -j88
 ```
 
-# 在BI使用ixprof
----
-```
-export UMD_ENABLEPROFILE=1
-/opt/sw_home/local/cuda/bin/ixprof --print-gpu-trace /usr/bin/python "test_Conv3DBackpropInputV2.py -id 16 -h 16 -w 16 -c 32 -k 128 -fd 2 -r 2 -s 2"
-```
-# ixdnn/cudnn的API logging
+# cudnn的API logging
 参考：https://docs.nvidia.com/deeplearning/cudnn/developer-guide/index.html#api-logging
 比如
 ```
