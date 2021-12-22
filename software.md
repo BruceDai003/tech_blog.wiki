@@ -57,7 +57,7 @@ cc_toolchain_config(
     ......
 ```
 
-# NV环境编译ixblas
+# NV环境编译blas
 ---
 ```
 cmake  -DCUDA_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ .. && make -j88
