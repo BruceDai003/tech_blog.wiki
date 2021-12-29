@@ -611,6 +611,7 @@ source /opt/rh/devtoolset-9/enable
 ```
 
 # 输出到文件
+```
           || visible in terminal ||   visible in file   || existing
   Syntax  ||  StdOut  |  StdErr  ||  StdOut  |  StdErr  ||   file   
 ==========++==========+==========++==========+==========++===========
@@ -631,3 +632,4 @@ source /opt/rh/devtoolset-9/enable
           ||          |          ||          |          ||
 |& tee    ||   yes    |   yes    ||   yes    |   yes    || overwrite
 |& tee -a ||   yes    |   yes    ||   yes    |   yes    ||  append
+```
