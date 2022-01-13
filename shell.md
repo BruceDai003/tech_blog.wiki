@@ -633,3 +633,14 @@ source /opt/rh/devtoolset-9/enable
 |& tee    ||   yes    |   yes    ||   yes    |   yes    || overwrite
 |& tee -a ||   yes    |   yes    ||   yes    |   yes    ||  append
 ```
+
+# sed删除文件中末尾空格
+The following command deletes all spaces and tabs at the end of each line in input.java.
+```
+sed -i 's/[[:space:]]*$//' input.java
+```
+
+If there are multiple files that need trailing whitespaces removed, you can use a combination of find and sed commands. For example, the following command deletes trailing whitespaces in all *.java files recursively found in the current directory as well as all its sub-directories.
+```
+$ find . -name "*.java" -type f -print0 | xargs -0 sed -i 's/[[:space:]]*$//'
+```
