@@ -168,3 +168,35 @@ ax2.tick_params(axis='y', color=color)
 plt.show()
 ```
 其他参考：修改legend等方式：https://jakevdp.github.io/PythonDataScienceHandbook/04.06-customizing-legends.html
+
+# nvidia-cuda11官方镜像安装pip3为9.0.1版本，无法升级
+
+`pip3 install -U pip3`
+
+会报错。
+```
+pip 9.0.1 from /usr/lib/python3/dist-packages (python 3.6)
+root@ed416c6b7dbd:/# pip3 install -U pip3
+Exception:
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/pip/basecommand.py", line 215, in main
+    status = self.run(options, args)
+  File "/usr/lib/python3/dist-packages/pip/commands/install.py", line 290, in run
+    with self._build_session(options) as session:
+  File "/usr/lib/python3/dist-packages/pip/basecommand.py", line 69, in _build_session
+    if options.cache_dir else None
+  File "/usr/lib/python3.6/posixpath.py", line 80, in join
+    a = os.fspath(a)
+TypeError: expected str, bytes or os.PathLike object, not int
+```
+没找到解决办法。
+
+换成python3.7并安装pip3时也报错：
+`curl https://bootstrap.pypa.io/get-pip.py | python3.7`
+错误大概内容：
+`ModuleNotFoundError: No module named 'distutils.util'`
+解决办法：
+```
+sudo apt-get install python3-distutils
+sudo apt-get install python3-apt
+```
