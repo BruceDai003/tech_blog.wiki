@@ -644,3 +644,30 @@ If there are multiple files that need trailing whitespaces removed, you can use 
 ```
 $ find . -name "*.java" -type f -print0 | xargs -0 sed -i 's/[[:space:]]*$//'
 ```
+
+# bash转大小写
+```
+x="HELLO"
+echo $x  # HELLO
+
+y=${x,,}
+echo $y  # hello
+
+z=${y^^}
+echo $z  # HELLO
+```
+用途：比如在一个函数内部，用$1获取入参时，可以支持大写的或者小写的入参。比如：
+```
+function run_1card_FPS()
+{
+	export CUDA_VISIBLE_DEVICES=7
+	PREC=$1
+	for BATCH_SIZE in ${BATCH_SIZE_LIST}
+	do
+		if [ ${PREC^^} != 'FP32' -o "${BATCH_SIZE}" != "512" ];then
+			# ../../../../tools/reset.sh
+			numactl --physcpubind=0-7  python3 ./launch.py --model resnet50 --precision ${PREC^^} --mode benchmark_training --platform BI1 --batch-size ${BATCH_SIZE} ${DATASET_DIR} --data-backend pytorch > ${LOG_DIR}/r50_1card_${PREC,,}_batch_${BATCH_SIZE}_fps.log 2>&1
+		fi
+	done
+}
+```
