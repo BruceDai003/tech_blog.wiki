@@ -154,3 +154,9 @@ yum install -y git-core
 git --version
 # output: git version 2.24.3
 ```
+新的方法：
+```
+sudo yum -y remove git
+sudo yum -y install https://packages.endpointdev.com/rhel/7/os/x86_64/endpoint-repo.x86_64.rpm
+sudo yum install git
+```
