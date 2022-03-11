@@ -671,3 +671,11 @@ function run_1card_FPS()
 	done
 }
 ```
+
+# centOS安装openssh服务
+在centOS安装ssh服务，从而vscode可以连接
+```
+sudo yum install -y openssh-server
+sudo ssh-keygen -A
+sudo /usr/sbin/sshd &
+```
