@@ -79,6 +79,19 @@ git submodule update --recursive
 git pull --recurse-submodules
 ```
 参考[stackoverflow](https://stackoverflow.com/questions/1030169/easy-way-to-pull-latest-of-all-git-submodules)
+另外，可以修改.gitsubmodules文件来重新配置子模块的url和branch。
+举例：
+Steps:
+1. 
+```
+[submodule "api"]
+    path = api
+    url = https://github.com/<another_repo>/api.git
+    branch = work-in-progress
+```
+2. `git submodule sync`: Updates the description of submodules cached by git in .git/modules from the just-edited source of truth specified in .gitmodules.
+3. `git submodule update --init --recursive --remote`: Updates the checked-out submodules in the working copy.
+4. Commit the changes.
 
 # 查看git alias列表
 ```
