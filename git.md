@@ -81,7 +81,7 @@ git pull --recurse-submodules
 参考[stackoverflow](https://stackoverflow.com/questions/1030169/easy-way-to-pull-latest-of-all-git-submodules)
 另外，可以修改.gitsubmodules文件来重新配置子模块的url和branch。
 举例：
-Steps:
+
 1. 
 ```
 [submodule "api"]
