@@ -180,6 +180,12 @@ Arg: /etc/rc.common /etc/rc.common~previous /etc/rc.local /etc/rc.netboot
 du -ch coco_train.record-000*  | grep total
 ```
 
+# [Use find with scp or rsync to send found files](https://unix.stackexchange.com/questions/573460/use-find-with-scp-or-rsync-to-send-found-files)
+'''
+find Source/ -type f -name '*.CR2' -print0 |
+    rsync --dry-run -av --files-from - --from0 . remote@server:/Storage/
+'''
+Remove `--dry-run` when you're happy with what is planning to do.
 
 # apt相关命令
 ---
