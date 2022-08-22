@@ -178,3 +178,11 @@ sudo yum install -y git
 ```
 git add -- . ':!<path>'
 ```
+
+# git clone报错
+```
+liwei.dai@s-113-1-4:~/tests/github$ git clone https://github.com/wang-xinyu/pytorchx
+Cloning into 'pytorchx'...
+fatal: unable to access 'https://github.com/wang-xinyu/pytorchx/': server certificate verification failed. CAfile: /etc/ssl/certs/ca-certificates.crt CRLfile: none
+liwei.dai@s-113-1-4:~/tests/github$ git config --global http.sslverify "false"
+```
