@@ -200,3 +200,10 @@ TypeError: expected str, bytes or os.PathLike object, not int
 sudo apt-get install python3-distutils
 sudo apt-get install python3-apt
 ```
+
+# python使用urllib下载时包ssl证书认证相关错误
+全局有效：
+```
+import ssl
+ssl._create_default_https_context = ssl._create_unverified_context
+```
