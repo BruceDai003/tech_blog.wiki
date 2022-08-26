@@ -186,3 +186,15 @@ Cloning into 'pytorchx'...
 fatal: unable to access 'https://github.com/wang-xinyu/pytorchx/': server certificate verification failed. CAfile: /etc/ssl/certs/ca-certificates.crt CRLfile: none
 liwei.dai@s-113-1-4:~/tests/github$ git config --global http.sslverify "false"
 ```
+
+# git commit message分类
+```
+Specify the type of commit:
+feat: The new feature you're adding to a particular application
+fix: A bug fix
+style: Feature and updates related to styling
+refactor: Refactoring a specific section of the codebase
+test: Everything related to testing
+docs: Everything related to documentation
+chore: Regular code maintenance.[ You can also use emojis to represent commit types]
+```
