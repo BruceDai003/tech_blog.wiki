@@ -444,6 +444,15 @@ crontab -l
 ```
 ps -ef | grep print_cuda.py | grep -v grep | awk '{print $2}' | xargs kill -9
 ```
+删除某个用户的进程，甚至父进程。
+先查看id对应的用户名
+```
+getent passwd
+```
+然后
+```
+ps -U $UID -u $UID u
+```
 
 # execute multiple commands
 ```
