@@ -207,3 +207,32 @@ sudo apt-get install python3-apt
 import ssl
 ssl._create_default_https_context = ssl._create_unverified_context
 ```
+
+# 在相同环境另一个目录安装了另一个版本的包时报错解决方法
+比如我一开始用的llvm13，编译的旧的triton。
+后来我用了llvm16，编译了新的triton。
+安装新triton时遇到错误，尝试去uninstall原来的triton也报错:
+```
+liwei.dai@ed8839be77d1:~/test/framework/triton$ bash clean_triton.sh 
+/usr/local/lib/python3.8/site-packages/setuptools/dist.py:507: UserWarning: The version specified ('2.0.0+') is an invalid version, this may not work as expected with newer versions of setuptools, pip, and PyPI. Please see PEP 440 for more details.
+  warnings.warn(
+running clean
+Found existing installation: triton 2.0.0+corex.20230418060924
+ERROR: Exception:
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.8/site-packages/pip/_internal/cli/base_command.py", line 160, in exc_logging_wrapper
+    status = run_func(*args)
+  File "/usr/local/lib/python3.8/site-packages/pip/_internal/commands/uninstall.py", line 105, in run
+    uninstall_pathset = req.uninstall(
+  File "/usr/local/lib/python3.8/site-packages/pip/_internal/req/req_install.py", line 663, in uninstall
+    uninstalled_pathset = UninstallPathSet.from_dist(dist)
+  File "/usr/local/lib/python3.8/site-packages/pip/_internal/req/req_uninstall.py", line 535, in from_dist
+    assert os.path.samefile(
+AssertionError: Egg-link /home/liwei.dai/test/framework/triton_llvm16/python does not match installed location of triton (at /home/liwei.dai/test/framework/triton/python)
+```
+需要执行：
+```
+python3 -O -m pip uninstall triton
+```
+才能uninstall之前的triton，egg-link也会删除掉。
+然后再去安装新的triton。
