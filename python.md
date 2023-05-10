@@ -236,3 +236,18 @@ python3 -O -m pip uninstall triton
 ```
 才能uninstall之前的triton，egg-link也会删除掉。
 然后再去安装新的triton。
+
+# python脚本遇到_sqlite3 ModuleNotFound error解决办法
+```
+apt-get install libsqlite3-dev
+```
+然后再去安装python，参考https://computingforgeeks.com/how-to-install-python-3-on-centos/
+```
+sudo yum -y install wget
+wget https://www.python.org/ftp/python/3.8.16/Python-3.8.16.tgz
+tar xvf Python-3.8.16.tgz
+cd Python-3.8*/
+./configure --enable-optimizations
+make -j 64
+make install
+```
