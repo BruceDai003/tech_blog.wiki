@@ -251,3 +251,9 @@ cd Python-3.8*/
 make -j 64
 make install
 ```
+
+# ModuleNotFound _bz2
+在NV 25机器python3.8安装triton的时候，遇到这个报错的，
+是import tar -> import bz2 -> import _bz2触发的，比较奇怪，我另外的一个环境就没有这个问题，看上去是安装python3.8的时候没有安装这个lib。
+于是尝试apt-get install，但是无济于事。于是，最后的办法是从另外一个working的环境拷贝了过来，省的再去重编python了。
+文件位置：/usr/local/lib/python3.8/lib-dynload/_bz2.cpython-38-x86_64-linux-gnu.so     
