@@ -699,3 +699,6 @@ sudo yum install -y openssh-server
 sudo ssh-keygen -A
 sudo /usr/sbin/sshd &
 ```
+
+# Regex example
+https://www3.ntu.edu.sg/home/ehchua/programming/howto/Regexe.html
